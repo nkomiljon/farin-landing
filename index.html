@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farin — окна и двери из ПВХ и алюминия</title>
+  <meta name="description" content="Farin — качественные окна и двери из ПВХ и алюминиевого профиля. Бесплатный замер, производство и монтаж. С гарантией." />
+  <meta name="theme-color" content="#363435" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -10 483 510'%3E%3Cpath fill='%234cf500' d='M0 82 403 0v490l-98-20V131H0zM0 224h99v204L0 408zM168 224h68v232l-68-14z'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="Farin — на главную">
+        <img src="images/logo.png" alt="Farin — идоракунии фазо" class="logo__img" width="2128" height="500">
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#products">Продукция</a>
+        <a href="#about">О компании</a>
+        <a href="#news">Новости</a>
+        <a href="#contact">Контакты</a>
+        <div class="nav__extra">
+          <a href="tel:+992900000000" class="nav__phone">+992 90 000 00 00</a>
+          <span class="nav__hours">Пн–Сб: 09:00 – 19:00</span>
+          <a href="#contact" class="btn btn--accent btn--block">Бесплатный замер</a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+992900000000" class="header__phone">+992 90 000 00 00</a>
+        <a href="#contact" class="btn btn--accent btn--sm">Бесплатный замер</a>
+        <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO (butun ekranli karusel) ===== -->
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Наши предложения">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__bgslide is-active"><img src="images/hero-1.jpg" alt="" style="object-position: 60% center" width="1920" height="1280" fetchpriority="high"></div>
+        <div class="hero__bgslide"><img src="images/hero-2.jpg" alt="" style="object-position: 70% center" width="1920" height="1280"></div>
+        <div class="hero__bgslide"><img src="images/hero-3.jpg" alt="" style="object-position: center 45%" width="1920" height="2560"></div>
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="hero__slides" aria-live="polite">
+            <div class="hero__slide is-active" role="group" aria-roledescription="slide" aria-label="1 из 3">
+              <span class="eyebrow">Напрямую от производителя — без посредников</span>
+              <h1 class="hero__title">Окна и двери, которые принесут в ваш дом <span class="hl">тепло и тишину</span></h1>
+              <p class="hero__lead">Изготавливаем по вашим размерам и устанавливаем окна и двери из ПВХ и алюминиевого профиля. Бесплатный замер, точные сроки и гарантия 10 лет.</p>
+              <div class="hero__chips"><span class="chip">−40% теплопотерь</span><span class="chip">До 42 дБ шумоизоляции</span></div>
+            </div>
+            <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="2 из 3" aria-hidden="true">
+              <span class="eyebrow">Алюминиевые системы</span>
+              <h2 class="hero__title">Панорамное остекление <span class="hl">без границ</span></h2>
+              <p class="hero__lead">Тонкие и прочные алюминиевые рамы для больших проёмов: окна, раздвижные двери, входные группы и фасады.</p>
+              <div class="hero__chips"><span class="chip">Любой цвет по RAL</span><span class="chip">Проёмы до 6 м</span></div>
+            </div>
+            <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="3 из 3" aria-hidden="true">
+              <span class="eyebrow">Балконы и лоджии</span>
+              <h2 class="hero__title">Тёплый балкон — <span class="hl">ещё одна комната</span></h2>
+              <p class="hero__lead">Остекление балконов и лоджий под ключ: тёплое или холодное, с отделкой и утеплением.</p>
+              <div class="hero__chips"><span class="chip">Монтаж за 1 день</span><span class="chip">Под ключ</span></div>
+            </div>
+          </div>
+
+          <div class="hero__cta">
+            <a href="#contact" class="btn btn--accent">Записаться на бесплатный замер</a>
+            <a href="#calculator" class="btn btn--ghost">Рассчитать цену →</a>
+          </div>
+
+          <div class="hero__controls">
+            <button class="icon-btn icon-btn--glass hero__arrow" data-dir="-1" aria-label="Предыдущий слайд">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="hero__dots">
+              <button class="hero__dot is-active" aria-label="Слайд 1" aria-current="true"><span></span></button>
+              <button class="hero__dot" aria-label="Слайд 2"><span></span></button>
+              <button class="hero__dot" aria-label="Слайд 3"><span></span></button>
+            </div>
+            <button class="icon-btn icon-btn--glass hero__arrow" data-dir="1" aria-label="Следующий слайд">
+              <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <span class="hero__counter" aria-hidden="true"><b id="heroCur">01</b> / 03</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATISTIKA ===== -->
+    <section class="stats" aria-label="Farin в цифрах">
+      <div class="container">
+        <ul class="stats__card">
+          <li class="stats__item"><strong><span data-count="12">0</span></strong><span>лет на рынке</span></li>
+          <li class="stats__item"><strong><span data-count="8500">0</span><em>+</em></strong><span>установленных окон</span></li>
+          <li class="stats__item"><strong><span data-count="15">0</span></strong><span>монтажных бригад</span></li>
+          <li class="stats__item"><strong><span data-count="10">0</span><em class="unit">лет</em></strong><span>гарантии на работы</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ADVANTAGES ===== -->
+    <section class="section advantages">
+      <div class="container">
+        <div class="grid grid--4">
+          <article class="adv">
+            <div class="adv__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/></svg>
+            </div>
+            <h3>Сохраняют тепло</h3>
+            <p>Многокамерный профиль и энергосберегающие стеклопакеты: зимой тепло, летом прохладно.</p>
+          </article>
+          <article class="adv">
+            <div class="adv__icon">
+              <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/></svg>
+            </div>
+            <h3>Без уличного шума</h3>
+            <p>Герметичные уплотнители и двухкамерный стеклопакет заметно снижают уровень шума.</p>
+          </article>
+          <article class="adv">
+            <div class="adv__icon">
+              <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </div>
+            <h3>Надёжная фурнитура</h3>
+            <p>Взломостойкие замки, защита от детей и надёжные механизмы открывания.</p>
+          </article>
+          <article class="adv">
+            <div class="adv__icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Гарантия 10 лет</h3>
+            <p>Официальная гарантия на профиль, фурнитуру и монтажные работы, а также сервисное обслуживание.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Продукция</span>
+          <h2>Решения для любого здания</h2>
+          <p>Квартира, частный дом, офис или торговый центр — подберём профиль и конструкцию под ваш проект.</p>
+        </div>
+
+        <div class="switch switch--center" role="tablist" aria-label="Фильтр продукции">
+          <button class="switch__btn tab is-active" data-filter="all" role="tab">Все</button>
+          <button class="switch__btn tab" data-filter="pvc" role="tab">ПВХ</button>
+          <button class="switch__btn tab" data-filter="alu" role="tab">Алюминий</button>
+        </div>
+
+        <div class="grid grid--3 products slider">
+          <article class="product" data-type="pvc">
+            <div class="product__img product__img--pvc">
+              <img src="images/pvc-windows.jpg" alt="Дом с белыми окнами ПВХ" loading="lazy" width="900" height="600">
+            </div>
+            <div class="product__body">
+              <span class="tag">ПВХ</span>
+              <h3>Окна ПВХ</h3>
+              <p>Одно-, двух- и трёхстворчатые, поворотно-откидные окна. Самый популярный выбор для квартир и частных домов.</p>
+              <ul class="checks">
+                <li>Профиль 5–7 камер</li>
+                <li>Белый цвет и ламинация</li>
+              </ul>
+              <div class="product__foot">
+                <span class="price">от 650 сомони/м²</span>
+                <a href="#contact" class="link" data-product="Окна ПВХ">Заказать →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-type="pvc">
+            <div class="product__img product__img--pvc">
+              <img src="images/pvc-doors.jpg" alt="Балконная дверь ПВХ в светлой комнате" loading="lazy" width="900" height="600">
+            </div>
+            <div class="product__body">
+              <span class="tag">ПВХ</span>
+              <h3>Двери ПВХ</h3>
+              <p>Балконные, входные и межкомнатные двери. С прочным армированием и качественной фурнитурой.</p>
+              <ul class="checks">
+                <li>Профиль с металлическим армированием</li>
+                <li>Сэндвич-панель или стекло</li>
+              </ul>
+              <div class="product__foot">
+                <span class="price">от 800 сомони/м²</span>
+                <a href="#contact" class="link" data-product="Двери ПВХ">Заказать →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-type="pvc">
+            <div class="product__img product__img--pvc">
+              <img src="images/balcony.jpg" alt="Остеклённые балконы жилого дома" loading="lazy" width="900" height="600">
+            </div>
+            <div class="product__body">
+              <span class="tag">ПВХ</span>
+              <h3>Балконы и лоджии</h3>
+              <p>Тёплое или холодное остекление балкона — комплексное решение, чтобы превратить его в дополнительную комнату.</p>
+              <ul class="checks">
+                <li>Тёплое и холодное остекление</li>
+                <li>С нижней панелью и крышей</li>
+              </ul>
+              <div class="product__foot">
+                <span class="price">Цена после замера</span>
+                <a href="#contact" class="link" data-product="Остекление балкона">Заказать →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-type="alu">
+            <div class="product__img product__img--alu">
+              <img src="images/alu-windows.jpg" alt="Современный дом с алюминиевыми окнами" loading="lazy" width="900" height="600">
+            </div>
+            <div class="product__body">
+              <span class="tag tag--muted">Алюминий</span>
+              <h3>Алюминиевые окна</h3>
+              <p>Тонкая и прочная рама, большая площадь остекления. Для современных домов и офисов.</p>
+              <ul class="checks">
+                <li>Тёплые и холодные серии профиля</li>
+                <li>Любой цвет по RAL</li>
+              </ul>
+              <div class="product__foot">
+                <span class="price">от 950 сомони/м²</span>
+                <a href="#contact" class="link" data-product="Алюминиевые окна">Заказать →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-type="alu">
+            <div class="product__img product__img--alu">
+              <img src="images/alu-doors.jpg" alt="Алюминиевая входная дверь магазина" loading="lazy" width="900" height="600">
+            </div>
+            <div class="product__body">
+              <span class="tag tag--muted">Алюминий</span>
+              <h3>Алюминиевые двери</h3>
+              <p>Входные группы, раздвижные (слайдинг) и портальные двери. Выдерживают высокую проходимость.</p>
+              <ul class="checks">
+                <li>Раздвижные и распашные системы</li>
+                <li>С доводчиком</li>
+              </ul>
+              <div class="product__foot">
+                <span class="price">от 1 200 сомони/м²</span>
+                <a href="#contact" class="link" data-product="Алюминиевые двери">Заказать →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-type="alu">
+            <div class="product__img product__img--alu">
+              <img src="images/facade.jpg" alt="Стеклянный фасад офисного здания" loading="lazy" width="900" height="600">
+            </div>
+            <div class="product__body">
+              <span class="tag tag--muted">Алюминий</span>
+              <h3>Фасады и витрины</h3>
+              <p>Стоечно-ригельные фасадные системы и витрины для торговых центров, офисных зданий и магазинов.</p>
+              <ul class="checks">
+                <li>Проектирование и расчёт</li>
+                <li>Для крупных объектов</li>
+              </ul>
+              <div class="product__foot">
+                <span class="price">Индивидуальная цена</span>
+                <a href="#contact" class="link" data-product="Фасад / витрина">Заказать →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROFIL TIZIMLARI (karusel) ===== -->
+    <section class="section section--tint" id="systems">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Профильные системы</span>
+          <h2>Системы, с которыми мы работаем</h2>
+          <p>Подберём профиль под задачу и бюджет: от экономичных решений для балкона до тёплых систем для частного дома и фасадов.</p>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <div class="carousel__bar">
+            <div class="switch" role="tablist" aria-label="Тип профиля">
+              <button class="switch__btn sys-tab is-active" role="tab" aria-selected="true" data-jump="pvc">ПВХ-системы</button>
+              <button class="switch__btn sys-tab" role="tab" aria-selected="false" data-jump="alu">Алюминиевые системы</button>
+            </div>
+            <div class="carousel__nav">
+              <button class="icon-btn" data-prev aria-label="Предыдущие системы"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="icon-btn" data-next aria-label="Следующие системы"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+            </div>
+          </div>
+
+          <div class="carousel__track" tabindex="0" aria-label="Профильные системы">
+            <article class="system" data-group="pvc">
+              <div class="system__media">
+                <img src="images/systems/pvc-econom.jpg" alt="Разрез белого многокамерного ПВХ-профиля со стеклопакетом" loading="lazy" style="object-position: 75% 55%" width="900" height="675">
+                <a class="system__credit" href="https://commons.wikimedia.org/wiki/File:Vinyl_window_frame_0799.JPG" target="_blank" rel="noopener">Фото: Silar, CC BY-SA 4.0</a>
+              </div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">ПВХ</span><span class="tag">Бюджетно</span></div>
+                <h3>Эконом 60</h3>
+                <dl class="system__specs">
+                  <div><dt>Монтажная ширина</dt><dd>60 мм</dd></div>
+                  <div><dt>Камеры</dt><dd>3</dd></div>
+                  <div><dt>Стеклопакет</dt><dd>до 32 мм</dd></div>
+                  <div><dt>Контуры уплотнения</dt><dd>2</dd></div>
+                  <div><dt>Армирование</dt><dd>1,2 мм</dd></div>
+                </dl>
+                <p class="system__use"><b>Для чего:</b> холодные балконы, дачи, хозяйственные помещения.</p>
+                <a href="#contact" class="link" data-product="Окна ПВХ">Узнать цену →</a>
+              </div>
+            </article>
+
+            <article class="system system--featured" data-group="pvc">
+              <div class="system__media">
+                <img src="images/systems/pvc-standard.jpg" alt="Разрез 5-камерного ПВХ-профиля с металлическим армированием" loading="lazy" style="object-position: center 45%" width="900" height="675">
+                <a class="system__credit" href="https://commons.wikimedia.org/wiki/File:5-chamber_plastic_window_profile.JPG" target="_blank" rel="noopener">Фото: Kozuch, CC BY-SA 3.0</a>
+              </div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">ПВХ</span><span class="tag tag--solid">Хит продаж</span></div>
+                <h3>Стандарт 70</h3>
+                <dl class="system__specs">
+                  <div><dt>Монтажная ширина</dt><dd>70 мм</dd></div>
+                  <div><dt>Камеры</dt><dd>5</dd></div>
+                  <div><dt>Стеклопакет</dt><dd>до 42 мм</dd></div>
+                  <div><dt>Контуры уплотнения</dt><dd>2</dd></div>
+                  <div><dt>Армирование</dt><dd>1,5 мм</dd></div>
+                </dl>
+                <p class="system__use"><b>Для чего:</b> квартиры и частные дома — оптимальный баланс тепла и цены.</p>
+                <a href="#contact" class="link" data-product="Окна ПВХ">Узнать цену →</a>
+              </div>
+            </article>
+
+            <article class="system" data-group="pvc">
+              <div class="system__media">
+                <img src="images/systems/pvc-premium.jpg" alt="Разрез современного ПВХ-профиля антрацитового цвета со стеклопакетом" loading="lazy" style="object-position: center 78%" width="900" height="675">
+                <a class="system__credit" href="https://commons.wikimedia.org/wiki/File:Detailed_view_of_a_cross-section_of_a_modern_window_frame_shows_multiple_materials_and_insulation_layers.jpg" target="_blank" rel="noopener">Фото: Shixart1985, CC BY 2.0</a>
+              </div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">ПВХ</span><span class="tag">Максимум тепла</span></div>
+                <h3>Премиум 82</h3>
+                <dl class="system__specs">
+                  <div><dt>Монтажная ширина</dt><dd>82 мм</dd></div>
+                  <div><dt>Камеры</dt><dd>6</dd></div>
+                  <div><dt>Стеклопакет</dt><dd>до 52 мм</dd></div>
+                  <div><dt>Контуры уплотнения</dt><dd>3</dd></div>
+                  <div><dt>Армирование</dt><dd>2 мм</dd></div>
+                </dl>
+                <p class="system__use"><b>Для чего:</b> частные дома, панорамные окна, максимальная тепло- и шумоизоляция.</p>
+                <a href="#contact" class="link" data-product="Окна ПВХ">Узнать цену →</a>
+              </div>
+            </article>
+
+            <article class="system system--alu" data-group="alu">
+              <div class="system__media">
+                <img src="images/systems/alu-cold.jpg" alt="Разрез алюминиевого профиля с уплотнителями" loading="lazy" style="object-position: 15% center" width="900" height="675">
+                <a class="system__credit" href="https://commons.wikimedia.org/wiki/File:Glasscheibenmontageprofil_Alu.jpg" target="_blank" rel="noopener">Фото: HTL-Mödchen23, CC BY-SA 4.0</a>
+              </div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">Алюминий</span><span class="tag tag--muted">Без терморазрыва</span></div>
+                <h3>Холодная серия</h3>
+                <dl class="system__specs">
+                  <div><dt>Монтажная ширина</dt><dd>45 мм</dd></div>
+                  <div><dt>Терморазрыв</dt><dd>нет</dd></div>
+                  <div><dt>Заполнение</dt><dd>до 32 мм</dd></div>
+                  <div><dt>Окраска</dt><dd>любой RAL</dd></div>
+                </dl>
+                <p class="system__use"><b>Для чего:</b> холодное остекление балконов, перегородки, витрины.</p>
+                <a href="#contact" class="link" data-product="Алюминиевые окна">Узнать цену →</a>
+              </div>
+            </article>
+
+            <article class="system system--alu system--featured" data-group="alu">
+              <div class="system__media">
+                <img src="images/systems/alu-warm.jpg" alt="Образец алюминиевого профиля с терморазрывом" loading="lazy" style="object-position: 30% top; height: 130%" width="900" height="675">
+              </div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">Алюминий</span><span class="tag tag--dark">Тёплая</span></div>
+                <h3>Тёплая серия</h3>
+                <dl class="system__specs">
+                  <div><dt>Монтажная ширина</dt><dd>62–72 мм</dd></div>
+                  <div><dt>Терморазрыв</dt><dd>полиамид</dd></div>
+                  <div><dt>Заполнение</dt><dd>до 50 мм</dd></div>
+                  <div><dt>Окраска</dt><dd>любой RAL</dd></div>
+                </dl>
+                <p class="system__use"><b>Для чего:</b> окна и двери жилых домов, входные группы.</p>
+                <a href="#contact" class="link" data-product="Алюминиевые окна">Узнать цену →</a>
+              </div>
+            </article>
+
+            <article class="system system--alu" data-group="alu">
+              <div class="system__media">
+                <img src="images/systems/alu-sliding.jpg" alt="Монтаж алюминиевой раздвижной системы" loading="lazy" style="object-position: center 40%" width="900" height="675">
+                <a class="system__credit" href="https://commons.wikimedia.org/wiki/File:Muntador_de_finestres_d%27alumini_(Alginet,_Pa%C3%ADs_Valenci%C3%A0)_2.jpg" target="_blank" rel="noopener">Фото: Carolina Latorre Canet, CC BY-SA 3.0</a>
+              </div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">Алюминий</span><span class="tag tag--muted">Панорама</span></div>
+                <h3>Раздвижная система</h3>
+                <dl class="system__specs">
+                  <div><dt>Тип</dt><dd>подъёмно-сдвижная</dd></div>
+                  <div><dt>Проём</dt><dd>до 6 м</dd></div>
+                  <div><dt>Заполнение</dt><dd>до 40 мм</dd></div>
+                  <div><dt>Порог</dt><dd>низкий</dd></div>
+                </dl>
+                <p class="system__use"><b>Для чего:</b> выходы на террасу, панорамные проёмы в гостиной.</p>
+                <a href="#contact" class="link" data-product="Алюминиевые двери">Узнать цену →</a>
+              </div>
+            </article>
+
+            <article class="system system--alu" data-group="alu">
+              <div class="system__media">
+                <img src="images/systems/alu-facade.jpg" alt="Стеклянный фасад на алюминиевой стоечно-ригельной системе" loading="lazy" style="object-position: center" width="900" height="675">
+              </div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">Алюминий</span><span class="tag tag--muted">Коммерция</span></div>
+                <h3>Фасадная система</h3>
+                <dl class="system__specs">
+                  <div><dt>Тип</dt><dd>стоечно-ригельная</dd></div>
+                  <div><dt>Видимая ширина</dt><dd>50 мм</dd></div>
+                  <div><dt>Заполнение</dt><dd>до 50 мм</dd></div>
+                  <div><dt>Высота</dt><dd>многоэтажная</dd></div>
+                </dl>
+                <p class="system__use"><b>Для чего:</b> торговые центры, офисы, витражи и зимние сады.</p>
+                <a href="#contact" class="link" data-product="Фасад / витрина">Узнать цену →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel__progress" aria-hidden="true"><span></span></div>
+        </div>
+
+        <p class="sys-note">Не знаете, какую систему выбрать? <a href="#contact" class="link">Получите бесплатную консультацию →</a></p>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__text">
+          <span class="eyebrow">О компании</span>
+          <h2>Farin — производим окна и двери с 2014 года</h2>
+          <p>Мы — производственная компания полного цикла: сами изготавливаем окна и двери из ПВХ и алюминиевого профиля, сами доставляем и устанавливаем. Благодаря этому контролируем качество на каждом этапе и держим честные цены без посредников.</p>
+          <p>Работаем с частными клиентами, застройщиками и коммерческими объектами — от одного окна в квартире до остекления фасадов торговых центров.</p>
+          <ul class="checks">
+            <li>Собственный цех с современным оборудованием</li>
+            <li>Сертифицированный профиль и фурнитура</li>
+            <li>Штатные бригады монтажников</li>
+            <li>Официальный договор и гарантия</li>
+          </ul>
+        </div>
+        <div class="about__side">
+          <img src="images/about.jpg" alt="Вид из окна на балкон" class="about__photo" loading="lazy" width="1000" height="1500">
+          <div class="about__facts">
+          <div class="fact">
+            <strong>12</strong>
+            <span>лет на рынке</span>
+          </div>
+          <div class="fact">
+            <strong>2 500 м²</strong>
+            <span>площадь производства</span>
+          </div>
+          <div class="fact">
+            <strong>15</strong>
+            <span>монтажных бригад</span>
+          </div>
+          <div class="fact fact--accent">
+            <strong>8 500+</strong>
+            <span>довольных клиентов</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPARE ===== -->
+    <section class="section section--tint" id="compare">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Сравнение</span>
+          <h2>ПВХ или алюминий — что подойдёт именно вам?</h2>
+          <p>Оба профиля качественные. Разница — в том, где и для чего они используются.</p>
+        </div>
+
+        <div class="compare">
+          <div class="compare__col">
+            <div class="compare__head compare__head--pvc">
+              <h3>Профиль ПВХ</h3>
+              <p>Идеален для домов и квартир</p>
+            </div>
+            <ul>
+              <li><span>Теплоизоляция</span><b class="meter" style="--v:95%"></b></li>
+              <li><span>Шумоизоляция</span><b class="meter" style="--v:90%"></b></li>
+              <li><span>Прочность</span><b class="meter" style="--v:70%"></b></li>
+              <li><span>Большие размеры</span><b class="meter" style="--v:55%"></b></li>
+              <li><span>Доступная цена</span><b class="meter" style="--v:95%"></b></li>
+            </ul>
+            <p class="compare__note"><b>Выбирайте, если</b> нужно тёплое и недорогое решение для жилых комнат, балкона или частного дома.</p>
+          </div>
+
+          <div class="compare__col">
+            <div class="compare__head compare__head--alu">
+              <h3>Алюминиевый профиль</h3>
+              <p>Большие проёмы и коммерческие объекты</p>
+            </div>
+            <ul>
+              <li><span>Теплоизоляция</span><b class="meter meter--alu" style="--v:75%"></b></li>
+              <li><span>Шумоизоляция</span><b class="meter meter--alu" style="--v:80%"></b></li>
+              <li><span>Прочность</span><b class="meter meter--alu" style="--v:98%"></b></li>
+              <li><span>Большие размеры</span><b class="meter meter--alu" style="--v:95%"></b></li>
+              <li><span>Доступная цена</span><b class="meter meter--alu" style="--v:65%"></b></li>
+            </ul>
+            <p class="compare__note"><b>Выбирайте, если</b> важны панорамное остекление, входная группа, фасад или долгий срок службы.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALCULATOR ===== -->
+    <section class="section" id="calculator">
+      <div class="container calc">
+        <div class="calc__intro">
+          <span class="eyebrow">Онлайн-калькулятор</span>
+          <h2>Узнайте примерную цену за 30 секунд</h2>
+          <p>Точная цена определяется после визита замерщика — с учётом выбранной фурнитуры и стеклопакета. Замер — бесплатно.</p>
+          <ul class="checks checks--light">
+            <li>Производство входит в цену</li>
+            <li>Монтаж — по выбору</li>
+            <li>Без скрытых платежей</li>
+          </ul>
+        </div>
+
+        <form class="calc__form card" id="calcForm" novalidate>
+          <div class="field">
+            <label>Тип профиля</label>
+            <div class="seg">
+              <input type="radio" name="profile" id="p-pvc" value="pvc" checked><label for="p-pvc">ПВХ</label>
+              <input type="radio" name="profile" id="p-alu" value="alu"><label for="p-alu">Алюминий</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Изделие</label>
+            <div class="seg">
+              <input type="radio" name="product" id="t-win" value="window" checked><label for="t-win">Окно</label>
+              <input type="radio" name="product" id="t-door" value="door"><label for="t-door">Дверь</label>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="w">Ширина, см</label>
+              <input type="number" id="w" value="140" min="40" max="600" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="h">Высота, см</label>
+              <input type="number" id="h" value="150" min="40" max="400" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="qty">Кол-во</label>
+              <input type="number" id="qty" value="1" min="1" max="100" inputmode="numeric">
+            </div>
+          </div>
+          <div class="field">
+            <label for="glass">Стеклопакет</label>
+            <select id="glass">
+              <option value="1">Однокамерный (2 стекла)</option>
+              <option value="1.15" selected>Двухкамерный (3 стекла)</option>
+              <option value="1.3">Двухкамерный, энергосберегающий</option>
+            </select>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="install" checked>
+            <span>С монтажом</span>
+          </label>
+
+          <div class="calc__result">
+            <div>
+              <small>Примерная стоимость</small>
+              <output id="calcTotal">—</output>
+              <small id="calcArea" class="muted"></small>
+            </div>
+            <a href="#contact" class="btn btn--accent" id="calcCta">Узнать точную цену</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section class="section section--dark" id="process">
+      <div class="container">
+        <div class="section__head section__head--light">
+          <span class="eyebrow">Как мы работаем</span>
+          <h2>От заявки до готового окна — 4 шага</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3>Заявка</h3>
+            <p>Оставьте заявку на сайте или позвоните. Мы свяжемся с вами в течение 15 минут.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3>Бесплатный замер</h3>
+            <p>Мастер приедет в удобное время, сделает замеры и покажет образцы.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3>Производство</h3>
+            <p>После заключения договора изготовим изделия в собственном цеху за 5–10 рабочих дней.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <h3>Монтаж</h3>
+            <p>Аккуратно установим за один день, вывезем старые окна и выдадим гарантию.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Отзывы клиентов</span>
+          <h2>Нам доверяют</h2>
+        </div>
+        <div class="grid grid--3 slider">
+          <figure class="review card">
+            <div class="stars" aria-label="5 звёзд">★★★★★</div>
+            <blockquote>«Поставили окна ПВХ во всей квартире. От замера до монтажа прошла неделя. Зимой в комнатах стало заметно теплее».</blockquote>
+            <figcaption><b>Дилшод Р.</b><span>Душанбе, Сино</span></figcaption>
+          </figure>
+          <figure class="review card">
+            <div class="stars" aria-label="5 звёзд">★★★★★</div>
+            <blockquote>«Заказали для магазина алюминиевую витрину и входную дверь. Качество отличное, мастера работали очень аккуратно».</blockquote>
+            <figcaption><b>Нодира А.</b><span>Худжанд</span></figcaption>
+          </figure>
+          <figure class="review card">
+            <div class="stars" aria-label="5 звёзд">★★★★★</div>
+            <blockquote>«Сделали тёплое остекление балкона — теперь у нас есть ещё одна комната. Цена почти совпала с расчётом калькулятора».</blockquote>
+            <figcaption><b>Джасур Т.</b><span>Душанбе, Фирдавси</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWS ===== -->
+    <section class="section section--tint" id="news">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Новости</span>
+          <h2>Новости и акции</h2>
+          <p>Следите за нашими предложениями, новинками и полезными советами.</p>
+        </div>
+        <div class="grid grid--3 slider">
+          <article class="news-card">
+            <div class="news-card__img news-card__img--promo">
+              <span>−15%</span>
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__meta"><span class="tag">Акция</span><time datetime="2026-11-20">20 ноября 2026</time></div>
+              <h3>Скидка 15% на окна ПВХ до конца зимы</h3>
+              <p>При заказе от трёх окон — скидка 15% и бесплатный монтаж откосов.</p>
+              <a href="#contact" class="link">Подробнее →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-card__img news-card__img--alu">
+              <img src="images/news-alu.jpg" alt="Здания с алюминиевым остеклением" loading="lazy" width="800" height="533">
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__meta"><span class="tag tag--muted">Новинка</span><time datetime="2026-10-08">8 октября 2026</time></div>
+              <h3>Новая серия тёплых алюминиевых систем</h3>
+              <p>Профиль с терморазрывом для панорамного остекления частных домов.</p>
+              <a href="#contact" class="link">Подробнее →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-card__img news-card__img--tips">
+              <img src="images/news-winter.jpg" alt="Окно в уютной комнате" loading="lazy" width="800" height="1067">
+            </div>
+            <div class="news-card__body">
+              <div class="news-card__meta"><span class="tag">Советы</span><time datetime="2026-09-15">15 сентября 2026</time></div>
+              <h3>Как подготовить окна к зиме</h3>
+              <p>Переведите фурнитуру в зимний режим и проверьте уплотнители — рассказываем, как это сделать.</p>
+              <a href="#contact" class="link">Подробнее →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <span class="eyebrow">Вопросы и ответы</span>
+          <h2>Часто задаваемые вопросы</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Замер действительно бесплатный?</summary>
+            <p>Да. Мастер бесплатно выезжает по городу, делает замеры и показывает образцы. Оформлять заказ при этом не обязательно.</p>
+          </details>
+          <details>
+            <summary>Сколько времени занимает изготовление?</summary>
+            <p>Стандартные окна ПВХ изготавливаются за 5–7 рабочих дней, алюминиевые конструкции — за 7–14 рабочих дней. Монтаж обычно занимает один день.</p>
+          </details>
+          <details>
+            <summary>Есть ли возможность рассрочки?</summary>
+            <p>Да, можно внести предоплату, а остаток оплатить после монтажа. Об условиях рассрочки уточняйте у нашего менеджера.</p>
+          </details>
+          <details>
+            <summary>Что входит в гарантию?</summary>
+            <p>Гарантия распространяется на профиль, герметичность стеклопакета, фурнитуру и монтажные работы. В течение гарантийного срока сервис бесплатный.</p>
+          </details>
+          <details>
+            <summary>Вы вывозите старые окна?</summary>
+            <p>Да, демонтаж и вывоз старых конструкций входят в услугу монтажа.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section section--tint" id="contact">
+      <div class="container contact">
+        <div class="contact__info">
+          <span class="eyebrow">Контакты</span>
+          <h2>Запишитесь на бесплатный замер</h2>
+          <p>Оставьте номер телефона — наш менеджер перезвонит в течение 15 минут и согласует удобное время.</p>
+
+          <ul class="contact__list">
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              <a href="tel:+992900000000">+992 90 000 00 00</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="m22 3-9.5 18-2.5-8-8-2.5z"/></svg>
+              <a href="https://t.me/farin_tj" target="_blank" rel="noopener">Telegram: @farin_tj</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>г. Душанбе, укажите адрес</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>Пн–Сб: 09:00 – 19:00</span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="card lead" id="leadForm" novalidate>
+          <div class="field">
+            <label for="name">Ваше имя</label>
+            <input type="text" id="name" name="name" placeholder="Например, Фирдавс" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Номер телефона</label>
+            <input type="tel" id="phone" name="phone" placeholder="+992 __ ___ __ __" autocomplete="tel" required>
+            <small class="error" id="phoneError">Введите корректный номер телефона</small>
+          </div>
+          <div class="field">
+            <label for="interest">Что вас интересует?</label>
+            <select id="interest" name="interest">
+              <option>Окна ПВХ</option>
+              <option>Двери ПВХ</option>
+              <option>Остекление балкона</option>
+              <option>Алюминиевые окна</option>
+              <option>Алюминиевые двери</option>
+              <option>Фасад / витрина</option>
+              <option>Пока не знаю — нужна консультация</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="comment">Комментарий <span class="muted">(необязательно)</span></label>
+            <textarea id="comment" name="comment" rows="3" placeholder="Количество окон, адрес, удобное время..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--accent btn--block">Отправить заявку</button>
+          <p class="lead__legal">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+
+          <div class="lead__success" id="leadSuccess" hidden>
+            <div class="lead__success-icon">✓</div>
+            <h3>Спасибо! Ваша заявка принята</h3>
+            <p>Наш менеджер скоро свяжется с вами.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#" class="logo logo--light">
+        <svg class="logo__mark" viewBox="0 0 403 490" aria-hidden="true"><path fill="#4cf500" d="M0 82 403 0v490l-98-20V131H0zM0 224h99v204L0 408zM168 224h68v232l-68-14z"/></svg>
+        <span>FARIN</span>
+      </a>
+      <p>Производство и монтаж окон и дверей из ПВХ и алюминия.</p>
+      <p class="footer__copy">© <span id="year"></span> Farin. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Кнопка звонка на мобильных -->
+  <a href="tel:+992900000000" class="fab" aria-label="Позвонить">
+    <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
