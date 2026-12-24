@@ -1,0 +1,84 @@
+{
+  "source": "https://lega.tj/ — главная страница, блок «Разная цветовая палитра»",
+  "retrieved": "2026-12-22",
+  "appliesTo": "aluminum",
+  "note": "По данным сайта: «Алюминиевые профильные системы LEGA … профиль может быть окрашен в любой цвет из таблицы RAL». Ниже — 9 цветов, показанных на сайте как примеры. HEX измерен по образцам с сайта (для текстур — средний цвет).",
+  "colors": [
+    {
+      "code": "RAL 8017",
+      "name": "Шоколадно-коричневый",
+      "hex": "#2E1A11",
+      "finish": "solid",
+      "standardRal": true,
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL8017c.jpg"
+    },
+    {
+      "code": "RAL 8019",
+      "name": "Серо-коричневый",
+      "hex": "#3E3536",
+      "finish": "solid",
+      "standardRal": true,
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL8019c.jpg"
+    },
+    {
+      "code": "RAL 8088",
+      "name": "Белый",
+      "hex": "#FFFFFF",
+      "finish": "solid",
+      "standardRal": false,
+      "comment": "Код не входит в стандартную таблицу RAL Classic; образец на сайте — чисто белый. Уточнить у производителя.",
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL8088c.jpg"
+    },
+    {
+      "code": "RAL 8098",
+      "name": "Коричневый",
+      "hex": "#4D3B2D",
+      "finish": "solid",
+      "standardRal": false,
+      "comment": "Код не входит в стандартную таблицу RAL Classic — указан так на сайте.",
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL8098c.jpg"
+    },
+    {
+      "code": "RAL 4395",
+      "name": "Текстура дерева, тёмная",
+      "hex": "#52402E",
+      "finish": "wood",
+      "standardRal": false,
+      "comment": "Декор под дерево; HEX — средний цвет текстуры.",
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL4395c.jpg"
+    },
+    {
+      "code": "RAL 7016",
+      "name": "Антрацитово-серый",
+      "hex": "#373E44",
+      "finish": "solid",
+      "standardRal": true,
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL7016c.jpg"
+    },
+    {
+      "code": "RAL 9005",
+      "name": "Глубокий чёрный",
+      "hex": "#0A0A0A",
+      "finish": "solid",
+      "standardRal": true,
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL9005c.jpg"
+    },
+    {
+      "code": "RAL 9006",
+      "name": "Бело-алюминиевый",
+      "hex": "#A7ABB6",
+      "finish": "solid",
+      "standardRal": true,
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL9006c.jpg"
+    },
+    {
+      "code": "RAL 4513",
+      "name": "Текстура дерева, светлая (медовая)",
+      "hex": "#774F2B",
+      "finish": "wood",
+      "standardRal": false,
+      "comment": "Декор под дерево; HEX — средний цвет текстуры.",
+      "swatch": "https://lega.tj/wp-content/uploads/2018/02/RAL4513c.jpg"
+    }
+  ]
+}

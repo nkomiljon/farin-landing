@@ -1,0 +1,78 @@
+{
+  "source": "https://lega.tj/",
+  "retrieved": "2026-12-22",
+  "files": [
+    {
+      "file": "termo-aluminum/le-80.jpg",
+      "url": "https://lega.tj/wp-content/uploads/2021/06/le-80.jpg",
+      "page": "https://lega.tj/services/termo-aljuminievye-sistemy/",
+      "original": "as on page",
+      "bytes": 72580,
+      "usedAs": "images/systems/le-80.jpg"
+    },
+    {
+      "file": "termo-aluminum/lr-62.jpg",
+      "url": "https://lega.tj/wp-content/uploads/2021/06/lr-62.jpg",
+      "page": "https://lega.tj/services/termo-aljuminievye-sistemy/",
+      "original": "as on page",
+      "bytes": 76415,
+      "usedAs": "images/systems/lr-62.jpg"
+    },
+    {
+      "file": "termo-aluminum/ls55-1.png",
+      "url": "https://lega.tj/wp-content/uploads/2019/05/ls55-1.png",
+      "page": "https://lega.tj/services/ls-55/",
+      "original": "as on page",
+      "bytes": 91787,
+      "usedAs": "images/systems/ls-55.jpg"
+    },
+    {
+      "file": "termo-aluminum/lx72-1080x1080-1.png",
+      "url": "https://lega.tj/wp-content/uploads/2020/12/lx72-1080x1080-1.png",
+      "page": "https://lega.tj/services/lx-62/",
+      "original": "as on page",
+      "bytes": 419699,
+      "usedAs": "images/systems/lx-72.jpg"
+    },
+    {
+      "file": "facade/lfk-50-2.png",
+      "url": "https://lega.tj/wp-content/uploads/2020/12/lfk-50-2.png",
+      "page": "https://lega.tj/services/lfk-50-2/",
+      "original": "as on page",
+      "bytes": 162772,
+      "usedAs": "images/systems/lfk-50.jpg"
+    },
+    {
+      "file": "facade/lfs-50-2.png",
+      "url": "https://lega.tj/wp-content/uploads/2020/12/lfs-50-2.png",
+      "page": "https://lega.tj/services/lfs-50/",
+      "original": "as on page",
+      "bytes": 166241,
+      "usedAs": "images/systems/lfs-50.jpg"
+    },
+    {
+      "file": "sliding/tuba-1.png",
+      "url": "https://lega.tj/wp-content/uploads/2020/12/tuba-1.png",
+      "page": "https://lega.tj/sliding-system/",
+      "original": "original (thumbnail o'rniga)",
+      "bytes": 3562471,
+      "usedAs": "images/systems/lhs-55.jpg"
+    },
+    {
+      "file": "pvc/jelegant-76.jpg",
+      "url": "https://lega.tj/wp-content/uploads/2025/02/jelegant-76.jpg",
+      "page": "https://lega.tj/services/innova-elegant-7600-sistema-dlja-okon-i-dverej/",
+      "original": "as on page",
+      "bytes": 59496,
+      "usedAs": "images/systems/7600.jpg"
+    },
+    {
+      "file": "pvc/evo-60.jpg",
+      "url": "https://lega.tj/wp-content/uploads/2020/12/evo-60.jpg",
+      "page": "https://lega.tj/services/evo60-door-system/",
+      "original": "as on page",
+      "bytes": 90723,
+      "usedAs": "images/systems/evo-60.jpg"
+    }
+  ]
+}

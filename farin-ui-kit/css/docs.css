@@ -1,0 +1,41 @@
+/* Faqat shu ko'rgazma sahifasi uchun. Loyihaga ulash shart emas. */
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+.d-top { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--farin-light); }
+.d-cover { min-height: min(86vh, 860px); display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: clamp(24px, 4.3vw, 82px); }
+.d-cover .f-logo { width: 100%; }
+.d-cover__foot { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
+.d-cover__foot p { max-width: 24ch; font-size: clamp(1.375rem, 2.1vw, 2.5rem); line-height: 1.2; }
+.d-sec { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px 72px; padding: 72px clamp(20px, 2.6vw, 50px); }
+.d-side { display: grid; gap: 28px; align-content: start; }
+.d-side .f-text { max-width: 38ch; }
+.d-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; min-width: 0; align-content: start; }
+.d-block { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; min-width: 0; }
+.d-block > h3 { margin: 0; font: var(--w-bold) 1.25rem/1.25 var(--font); }
+.d-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.d-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.d-grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.d-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.d-grid--flush { gap: 0; }
+.d-form { display: grid; gap: 28px 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+code { font: 500 .9375rem/1.4 ui-monospace, Consolas, monospace; color: var(--fg-muted); overflow-wrap: anywhere; }
+.d-pad { padding: 28px; }
+.d-logo { display: grid; place-items: center; min-height: 190px; padding: 32px; } .d-logo .f-logo { width: 240px; }
+.d-colors { display: grid; grid-template-columns: 1fr 2.4fr repeat(5, 1fr); min-height: 560px; }
+.d-color { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 20px 14px; font-size: .875rem; line-height: 1.45; font-weight: var(--w-medium); min-width: 0; }
+.d-color b { writing-mode: vertical-rl; font: var(--w-medium) clamp(1.25rem, 1.9vw, 1.75rem)/1 var(--font); text-transform: uppercase; align-self: flex-start; }
+.d-type { display: grid; gap: 0; } .d-type > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--rule); } .d-type > div > :last-child { overflow-wrap: anywhere; }
+.d-pat { min-width: 0; min-height: 260px; padding: 20px; display: flex; align-items: flex-end; font-weight: var(--w-bold); }
+.d-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 22px 16px; } .d-icons > div { display: grid; gap: 8px; justify-items: center; }
+.d-traps { display: flex; gap: 24px; align-items: center; min-height: 360px; overflow: hidden; }
+.d-square { aspect-ratio: 1; justify-content: space-between; } .d-square .f-logo { width: 150px; }
+.d-slot span { padding: 4px 10px; background: var(--farin-silver); }
+.d-slot { display: grid; place-items: center; height: 100%; padding-left: 20%; font-weight: var(--w-medium); color: var(--farin-black); }
+.d-glow { position: relative; min-height: 280px; } .d-glow > img { position: absolute; inset: 6% 6%; width: 88%; height: 88%; object-fit: contain; }
+.d-stickers { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); } .d-stickers img { height: 78px; width: auto; }
+.d-stage { background: var(--farin-white); border: 1px solid var(--farin-light); }
+.d-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 380px; } .d-hero > div:first-child { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 32px; }
+#navigatsiya { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1100px) { html { scroll-padding-top: 130px; } }
+@media (max-width: 960px) { .d-sec { grid-template-columns: minmax(0, 1fr); padding-block: 56px; } .d-hero { grid-template-columns: 1fr; }
+ .d-colors { grid-template-columns: 1fr; min-height: 0; } .d-color { min-height: 120px; } .d-color b { writing-mode: horizontal-tb; } .d-type > div { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 760px) { .d-top { position: static; } }

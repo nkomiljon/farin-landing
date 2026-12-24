@@ -1,0 +1,72 @@
+/* ==========================================================================
+   FARIN UI kit — tokens
+   Qiymatlar Farin brendbukidan (Figma) olingan.
+   ========================================================================== */
+:root {
+  /* Asosiy palitra */
+  --farin-lime: #80f000;        /* faqat aksent: maketning 20% dan oshmasin */
+  --farin-black: #141317;
+  --farin-white: #ffffff;
+
+  /* Qo'shimcha palitra */
+  --farin-graphite: #252628;
+  --farin-steel: #44454c;       /* brendbukda "Steal" deb yozilgan */
+  --farin-silver: #8e8d95;
+  --farin-light: #e6e6e6;
+
+  /* Xizmat rangi: brendbukdagi "mumkin emas" belgisi */
+  --farin-error: #ff0000;
+
+  /* Shrift: TT Travels Text o'rnatilmagan bo'lsa, rasmiy muqobil — Montserrat */
+  --font: "TT Travels Text", "TT Travels", "Montserrat", Arial, sans-serif;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-demi: 600;
+  --w-bold: 700;
+
+  /* Shkala: Figmadagi o'lcham / qator balandligi */
+  --t-display: clamp(2.75rem, 7vw, 8.4375rem);   /* 135 / 140 */
+  --t-h1: clamp(2.375rem, 4.7vw, 5.625rem);      /*  90 /  95 */
+  --t-h2: clamp(1.875rem, 2.7vw, 3.125rem);      /*  50 /  55 */
+  --t-h3: 1.875rem;                              /*  30 /  35 */
+  --t-lead: 1.25rem;                             /*  20 /  25 */
+  --t-body: 1.125rem;                            /*  18 /  23 */
+  --t-caption: 1rem;                             /*  16       */
+
+  /* Masofalar */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px;
+
+  /* Element balandliklari */
+  --h-s: 40px; --h-m: 52px; --h-l: 64px;
+
+  /* Trapetsiya qiyaligi: tan(25deg) */
+  --slope: .4663;
+
+  /* Kontekst (yorug' fon) */
+  --bg: var(--farin-white);
+  --fg: var(--farin-black);
+  --fg-muted: #5f5e66;
+  --rule: var(--farin-light);
+  --pattern: var(--farin-light);
+  --logo-mark: var(--farin-lime);
+  --focus: var(--farin-black);
+}
+
+/* Fonlar: har biri matn, chiziq va pattern rangini o'zi belgilaydi */
+.on-white, .on-light, .on-silver, .on-lime {
+  --fg: var(--farin-black); --fg-muted: #5f5e66; --focus: var(--farin-black); --logo-mark: var(--farin-lime);
+}
+.on-black, .on-graphite, .on-steel {
+  --fg: var(--farin-white); --fg-muted: #c4c3ca; --focus: var(--farin-lime); --logo-mark: var(--farin-lime);
+}
+.on-white    { --bg: var(--farin-white);    --rule: var(--farin-light); --pattern: var(--farin-light); }
+.on-light    { --bg: var(--farin-light);    --rule: #c9c9cd;            --pattern: var(--farin-white); --fg-muted: #55545c; }
+.on-silver   { --bg: var(--farin-silver);   --rule: #aaa9b0;            --pattern: var(--farin-light); --fg-muted: var(--farin-black); }
+.on-black    { --bg: var(--farin-black);    --rule: var(--farin-steel); --pattern: var(--farin-steel); }
+.on-graphite { --bg: var(--farin-graphite); --rule: var(--farin-steel); --pattern: var(--farin-steel); }
+.on-steel    { --bg: var(--farin-steel);    --rule: #66676f;            --pattern: var(--farin-silver); }
+.on-lime     { --bg: var(--farin-lime);     --rule: var(--farin-black); --pattern: var(--farin-white); --logo-mark: var(--farin-white); }
+.on-white, .on-light, .on-silver, .on-black, .on-graphite, .on-steel, .on-lime {
+  background-color: var(--bg); color: var(--fg);
+}

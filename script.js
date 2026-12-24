@@ -115,22 +115,40 @@ document.querySelectorAll("[data-carousel]").forEach((root) => {
   const step = () => cards[0].getBoundingClientRect().width + gap();
   const padL = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
 
-  prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-  next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+  const maxX = () => track.scrollWidth - track.clientWidth;
+  const atStart = () => track.scrollLeft <= 2;
+  const atEnd = () => track.scrollLeft >= maxX() - 2;
+
+  // Chetdami — bosish paytida joyida tekshiriladi (eskirgan holat bosishni to'smaydi)
+  prev.addEventListener("click", () => { if (!atStart()) track.scrollBy({ left: -step(), behavior: "smooth" }); });
+  next.addEventListener("click", () => { if (!atEnd()) track.scrollBy({ left: step(), behavior: "smooth" }); });
+
+  function setGroup(group) {
+    jumps.forEach((b) => {
+      const on = b.dataset.jump === group;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+  }
 
   // PVC / Alyuminiy: guruhning birinchi kartochkasiga o'tish
+  let jumping = null; // o'tish davomida faol tab sakrab turmasligi uchun
   jumps.forEach((btn) =>
     btn.addEventListener("click", () => {
       const first = track.querySelector(`[data-group="${btn.dataset.jump}"]`);
-      if (first) track.scrollTo({ left: first.offsetLeft - padL(), behavior: "smooth" });
+      if (!first) return;
+      jumping = btn.dataset.jump;
+      setGroup(jumping);
+      track.scrollTo({ left: Math.min(first.offsetLeft - padL(), maxX()), behavior: "smooth" });
     })
   );
+  const setBtn = (btn, off) => { btn.classList.toggle("is-disabled", off); btn.setAttribute("aria-disabled", String(off)); };
 
   function update() {
-    const max = track.scrollWidth - track.clientWidth;
+    const max = maxX();
     const x = track.scrollLeft;
-    prev.disabled = x <= 2;
-    next.disabled = x >= max - 2;
+    setBtn(prev, atStart());
+    setBtn(next, atEnd());
     root.classList.toggle("is-static", max <= 2);
 
     // Progress chizig'i: ko'rinib turgan qism va uning o'rni
@@ -140,18 +158,39 @@ document.querySelectorAll("[data-carousel]").forEach((root) => {
 
     // Faol guruh: ko'rinishdagi birinchi kartochka qaysi guruhga tegishli
     const visible = cards.find((c) => c.offsetLeft + c.offsetWidth / 2 >= x + padL()) || cards[0];
-    const group = x >= max - 2 ? cards[cards.length - 1].dataset.group : visible.dataset.group;
-    jumps.forEach((b) => {
-      const on = b.dataset.jump === group;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", String(on));
-    });
+    const group = atEnd() ? cards[cards.length - 1].dataset.group : visible.dataset.group;
+    if (!jumping) setGroup(group);
   }
 
-  let raf = 0;
-  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  // Holat scroll hodisasining o'zida yangilanadi (hisob yengil; rAF'ga bog'liq emas)
+  track.addEventListener("scroll", update, { passive: true });
+  // Aylantirish tugagach: tabni yakuniy holatga keltirish
+  let idle = 0;
+  const settle = () => { jumping = null; update(); };
+  track.addEventListener("scrollend", settle);
+  track.addEventListener("scroll", () => { clearTimeout(idle); idle = setTimeout(settle, 150); }, { passive: true });
   window.addEventListener("resize", update);
   update();
+});
+
+/* ================== RANG NAMUNALARI ================== */
+// Namuna ustiga kelinganda / fokusda / bosilganda ostida rang kodi va nomi ko'rinadi.
+// Bosilgan namuna "qadab qo'yiladi" — sichqoncha ketganda ham o'sha rang ko'rinib turadi.
+document.querySelectorAll("[data-swatches]").forEach((box) => {
+  const name = box.querySelector(".swatches__name");
+  const swatches = box.querySelectorAll(".swatch");
+  let pinned = null;
+  const show = (btn) => {
+    name.textContent = btn ? btn.dataset.name : name.dataset.default;
+    swatches.forEach((s) => s.classList.toggle("is-active", s === btn));
+  };
+  swatches.forEach((btn) => {
+    btn.addEventListener("mouseenter", () => show(btn));
+    btn.addEventListener("focus", () => show(btn));
+    btn.addEventListener("click", () => { pinned = pinned === btn ? null : btn; show(pinned || btn); });
+  });
+  box.querySelector(".swatches__list").addEventListener("mouseleave", () => show(pinned));
+  box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget)) show(pinned); });
 });
 
 // "Buyurtma" tugmasi bosilganda formadagi qiziqishni avtomatik tanlash

@@ -20,15 +20,18 @@
 
 ## Профильные системы (images/systems/)
 
-Фото с Wikimedia Commons распространяются по лицензиям Creative Commons — указание автора обязательно
-(подпись выводится на самой карточке).
+Сечения профилей — с сайта https://lega.tj/ (Lega — связанная с Farin компания, использование согласовано).
+Исходные файлы и страницы-источники: `reference/lega-systems/manifest.json`.
+Файлы уменьшены до 1000×750 и пересохранены в JPEG.
 
-| Файл | Автор, лицензия | Источник |
-|---|---|---|
-| pvc-econom.jpg | Silar, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vinyl_window_frame_0799.JPG |
-| pvc-standard.jpg | Kozuch, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:5-chamber_plastic_window_profile.JPG |
-| pvc-premium.jpg | Shixart1985, CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Detailed_view_of_a_cross-section_of_a_modern_window_frame_shows_multiple_materials_and_insulation_layers.jpg |
-| alu-cold.jpg | HTL-Mödchen23, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Glasscheibenmontageprofil_Alu.jpg |
-| alu-sliding.jpg | Carolina Latorre Canet, CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Muntador_de_finestres_d%27alumini_(Alginet,_Pa%C3%ADs_Valenci%C3%A0)_2.jpg |
-| alu-warm.jpg | Pexels License (указание автора не требуется) | https://www.pexels.com/photo/a-person-holding-an-aluminum-frame-9729583/ |
-| alu-facade.jpg | Unsplash License | https://unsplash.com/photos/F8IAN0lyFJU |
+| Файл | Исходник |
+|---|---|
+| le-80.jpg | reference/lega-systems/termo-aluminum/le-80.jpg |
+| lx-72.jpg | reference/lega-systems/termo-aluminum/lx72-1080x1080-1.png |
+| lr-62.jpg | reference/lega-systems/termo-aluminum/lr-62.jpg |
+| ls-55.jpg | reference/lega-systems/termo-aluminum/ls55-1.png |
+| lhs-55.jpg | reference/lega-systems/sliding/tuba-1.png |
+| lfk-50.jpg | reference/lega-systems/facade/lfk-50-2.png |
+| lfs-50.jpg | reference/lega-systems/facade/lfs-50-2.png |
+| 7600.jpg | reference/lega-systems/pvc/jelegant-76.jpg |
+| evo-60.jpg | reference/lega-systems/pvc/evo-60.jpg |

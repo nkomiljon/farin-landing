@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farin UI Kit</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Компоненты берутся из того же файла стилей, что и сайт: UI kit всегда совпадает с сайтом -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <style>
+    /* Стили только для страницы UI kit (оформление витрины, не компоненты) */
+    body { background: var(--tint); --card: var(--farin-white); }
+    .kit-top { position: sticky; top: 0; z-index: 60; background: var(--farin-black); color: #fff; }
+    .kit-top__inner { display: flex; align-items: center; gap: 24px; min-height: 72px; flex-wrap: wrap; padding: 12px 0; }
+    .kit-top__inner img { height: 32px; width: auto; }
+    .kit-top__title { font-weight: 700; font-size: 1.05rem; color: #fff; margin: 0; }
+    .kit-top__title span { color: var(--farin-silver); font-weight: 500; }
+    .kit-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-left: auto; }
+    .kit-nav a { color: #C9C8CE; font-size: var(--fs-sm); font-weight: 600; }
+    .kit-nav a:hover { color: var(--accent); }
+
+    .kit-hero { padding: 56px 0 24px; }
+    .kit-hero h1 { margin-bottom: 16px; }
+    .kit-hero p { max-width: 720px; font-size: var(--fs-lg); }
+
+    .kit-section { padding: 32px 0; scroll-margin-top: 90px; }
+    .kit-section > .container > h2 { font-size: 2.125rem; margin-bottom: 10px; }
+    .kit-section > .container > .kit-lead { color: var(--muted); margin-bottom: 24px; max-width: 760px; }
+    .kit-panel { background: #fff; padding: 28px; --card: var(--farin-light-gray); }
+    .kit-panel + .kit-panel { margin-top: 16px; }
+    .kit-panel--dark { background: var(--farin-black); color: var(--on-dark); }
+    .kit-panel > h3 { font-size: 1.125rem; margin-bottom: 16px; }
+    .kit-panel--dark h3 { color: #fff; }
+    .kit-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .kit-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .kit-grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+    .kit-label { display: block; margin-top: 10px; font-size: var(--fs-xs); color: var(--muted); }
+    .kit-label code, .kit-code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .78rem; color: var(--ink); background: var(--farin-light-gray); padding: 1px 6px; white-space: nowrap; }
+    .kit-panel--dark .kit-label { color: var(--on-dark); }
+    .kit-panel--dark .kit-code, .kit-panel--dark .kit-label code { background: rgba(255,255,255,.1); color: #fff; }
+    .kit-item { display: flex; flex-direction: column; align-items: flex-start; }
+
+    /* Цвета */
+    .kit-color { border: 1px solid var(--line); background: #fff; }
+    .kit-color__chip { height: 120px; padding: 14px; display: flex; align-items: flex-end; font-weight: 700; font-size: .875rem; }
+    .kit-color__meta { padding: 12px 14px; font-size: .8rem; line-height: 1.5; }
+    .kit-color__meta b { display: block; color: var(--ink); font-size: .9rem; }
+    .kit-color__meta span { color: var(--muted); }
+
+    /* Логотип */
+    .kit-logo { display: grid; place-items: center; min-height: 160px; border: 1px solid var(--line); background: #fff; }
+    .kit-logo--dark { background: var(--farin-black); border-color: var(--farin-black); }
+    .kit-logo img { height: 56px; width: auto; }
+    .kit-logo .kit-fav { height: 64px; }
+
+    /* Типографика */
+    .kit-type { display: grid; grid-template-columns: 180px 1fr; gap: 8px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .kit-type:last-child { border-bottom: 0; }
+    .kit-type__meta { font-size: var(--fs-xs); color: var(--muted); line-height: 1.5; }
+    .kit-type__meta b { display: block; color: var(--ink); font-size: .85rem; }
+    .kit-weights { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 1.6rem; color: var(--ink); }
+
+    /* Токены */
+    .kit-token { display: flex; flex-direction: column; gap: 10px; }
+    .kit-oval { --h: 80px; border: 0 solid transparent; height: 80px; border-image: url("images/ui/shapes/oval-long-lime.svg") 0 40 fill / 0 32px stretch; }
+    .kit-oval--no { border-image: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 100' preserveAspectRatio='none'%3E%3Cpath fill='%23E6E6E6' d='M0 50C0 29 5 5 40 2.9C58 1.7 74 0 90 0S122 1.7 140 2.9C175 5 180 29 180 50S175 95 140 97.1C122 98.3 106 100 90 100S58 98.3 40 97.1C5 95 0 71 0 50Z'/%3E%3C/svg%3E") center / 100% 100%; }
+    .kit-trap { --tw: 96px; --d: calc(var(--tw) * var(--slope)); width: var(--tw); height: calc(var(--tw) * 2.26); background: var(--farin-light-gray); clip-path: polygon(0 var(--d), 100% 0, 100% 100%, 0 calc(100% - var(--d))); }
+    .kit-photo { width: 347px; max-width: 100%; aspect-ratio: 16 / 10; object-fit: cover; clip-path: polygon(0 24%, 32.2% 0, 100% 0, 100% 100%, 32.2% 100%, 0 76%); }
+    .kit-pattern { width: 100%; aspect-ratio: 1; background: var(--farin-black) center / cover no-repeat; }
+    .kit-pattern--light { background-color: #fff; border: 1px solid var(--line); }
+    .kit-space { height: 14px; background: var(--accent); }
+
+    .kit-foot { padding: 40px 0 64px; color: var(--muted); font-size: var(--fs-sm); }
+
+    @media (max-width: 600px) {
+      .kit-type { grid-template-columns: 1fr; }
+      .kit-nav { margin-left: 0; }
+      .kit-panel { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="kit-top">
+    <div class="container kit-top__inner">
+      <img src="images/logo-white.svg" alt="Farin" width="709" height="164">
+      <p class="kit-top__title">UI Kit <span>· landing v2</span></p>
+      <nav class="kit-nav" aria-label="Разделы UI kit">
+        <a href="#logo">Логотип</a><a href="#header">Шапка</a><a href="#colors">Цвета</a><a href="#type">Типографика</a><a href="#tokens">Графика</a>
+        <a href="#buttons">Кнопки</a><a href="#switch">Переключатели</a><a href="#tags">Метки</a><a href="#forms">Формы</a>
+        <a href="#cards">Карточки</a><a href="#indicators">Индикаторы</a><a href="#icons">Иконки</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container kit-hero">
+      <span class="eyebrow">Дизайн-система Farin</span>
+      <h1>UI Kit лендинга</h1>
+      <p>Все компоненты сайта в одном месте. Страница подключает тот же <code class="kit-code">styles.css</code>, что и сайт, поэтому показывает компоненты ровно такими, какие они на сайте. Цвета, шрифты и логотип — по брендбуку Farin («Базовые константы»).</p>
+    </div>
+
+    <!-- ===== ЛОГОТИП ===== -->
+    <section class="kit-section" id="logo">
+      <div class="container">
+        <h2>Логотип</h2>
+        <p class="kit-lead">Версия без дескриптора (брендбук, слайд 15). Чёрная версия с зелёным знаком — на светлом фоне, белая — на тёмном. Фавикон — знак в фирменном зелёном.</p>
+        <div class="kit-grid kit-grid--wide">
+          <div class="kit-item"><div class="kit-logo" style="width:100%"><img src="images/logo.svg" alt="Farin — на светлом фоне"></div><span class="kit-label"><code>images/logo.svg</code> — header</span></div>
+          <div class="kit-item"><div class="kit-logo kit-logo--dark" style="width:100%"><img src="images/logo-white.svg" alt="Farin — на тёмном фоне"></div><span class="kit-label"><code>images/logo-white.svg</code> — footer, тёмные фоны</span></div>
+          <div class="kit-item"><div class="kit-logo" style="width:100%"><img class="kit-fav" src="images/favicon.svg" alt="Знак Farin"></div><span class="kit-label"><code>images/favicon.svg</code> — фавикон</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ШАПКА ===== -->
+    <section class="kit-section" id="header">
+      <div class="container">
+        <h2>Шапка</h2>
+        <p class="kit-lead">По макету сайта из брендбука (слайд 64): логотип, меню строчными буквами, кнопка «связаться» с обводкой и иконка-кнопка в овале. На планшете и телефоне меню прячется в бургер.</p>
+        <div class="kit-panel" style="padding:0;overflow:hidden">
+          <header class="header" style="position:relative">
+            <div class="container header__inner" style="width:calc(100% - 56px)">
+              <a href="#header" class="logo"><img src="images/logo.svg" alt="Farin" class="logo__img" width="709" height="164"></a>
+              <nav class="nav" aria-label="Пример меню">
+                <a href="#header">о нас</a><a href="#header">оконные системы</a><a href="#header">дверные системы</a><a href="#header">комплектующие</a><a href="#header">контакты</a>
+              </nav>
+              <div class="header__actions">
+                <a href="#header" class="btn btn--outline btn--sm header__cta">связаться</a>
+                <a href="#header" class="icon-btn icon-btn--line header__call" aria-label="Позвонить"><svg viewBox="0 0 25 20"><path d="M8.9 4.4h2.3l1.1 2.9-1.5 1.2c.7 1.5 1.7 2.5 3.2 3.2l1.2-1.5 2.9 1.1v2.3c0 1-.8 1.7-1.8 1.6-4.8-.5-8.5-4.2-9-9 0-1 .7-1.8 1.6-1.8z"/></svg></a>
+                <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+              </div>
+            </div>
+          </header>
+        </div>
+        <span class="kit-label"><code>.header</code> · <code>.nav</code> · <code>.btn--outline</code> · <code>.icon-btn--line</code> · высота <code>--header-h</code></span>
+      </div>
+    </section>
+
+    <!-- ===== ЦВЕТА ===== -->
+    <section class="kit-section" id="colors">
+      <div class="container">
+        <h2>Цвета</h2>
+        <p class="kit-lead">Фирменная палитра (брендбук, слайды 28–30). Основные цвета — Black, White и Lime; Lime — акцент и не должен занимать больше 20% макета. Текст цветом Lime — только на тёмном фоне. HEX ниже читается прямо из CSS-переменных.</p>
+        <div class="kit-grid">
+          <div class="kit-color"><div class="kit-color__chip" style="background:var(--farin-lime);color:var(--ink)">FARIN LIME</div><div class="kit-color__meta"><b data-var="--farin-lime"></b><span>--farin-lime · Pantone 7488 C</span></div></div>
+          <div class="kit-color"><div class="kit-color__chip" style="background:var(--farin-black);color:var(--accent)">FARIN BLACK</div><div class="kit-color__meta"><b data-var="--farin-black"></b><span>--farin-black · Pantone Black 6</span></div></div>
+          <div class="kit-color"><div class="kit-color__chip" style="background:var(--farin-graphite);color:var(--accent)">FARIN GRAPHITE</div><div class="kit-color__meta"><b data-var="--farin-graphite"></b><span>--farin-graphite · Pantone Black C</span></div></div>
+          <div class="kit-color"><div class="kit-color__chip" style="background:var(--farin-steal);color:var(--accent)">FARIN STEAL</div><div class="kit-color__meta"><b data-var="--farin-steal"></b><span>--farin-steal · Pantone 425 C</span></div></div>
+          <div class="kit-color"><div class="kit-color__chip" style="background:var(--farin-silver);color:var(--accent)">FARIN SILVER</div><div class="kit-color__meta"><b data-var="--farin-silver"></b><span>--farin-silver · Pantone 423 C</span></div></div>
+          <div class="kit-color"><div class="kit-color__chip" style="background:var(--farin-light-gray);color:var(--ink)">FARIN LIGHT GRAY</div><div class="kit-color__meta"><b data-var="--farin-light-gray"></b><span>--farin-light-gray · Cool Grey 1</span></div></div>
+          <div class="kit-color"><div class="kit-color__chip" style="background:var(--farin-white);color:var(--ink);border-bottom:1px solid var(--line)">FARIN WHITE</div><div class="kit-color__meta"><b data-var="--farin-white"></b><span>--farin-white</span></div></div>
+        </div>
+
+        <div class="kit-panel" style="margin-top:16px">
+          <h3>Роли (их используют компоненты)</h3>
+          <div class="kit-grid">
+            <div class="kit-color"><div class="kit-color__chip" style="height:64px;background:var(--on-dark)"></div><div class="kit-color__meta"><b data-var="--on-dark"></b><span>--on-dark · текст на тёмном фоне</span></div></div>
+            <div class="kit-color"><div class="kit-color__chip" style="height:64px;background:var(--line)"></div><div class="kit-color__meta"><b data-var="--line"></b><span>--line · разделители</span></div></div>
+            <div class="kit-color"><div class="kit-color__chip" style="height:64px;background:var(--danger)"></div><div class="kit-color__meta"><b data-var="--danger"></b><span>--danger · текст ошибки</span></div></div>
+            <div class="kit-color"><div class="kit-color__chip" style="height:64px;background:var(--text)"></div><div class="kit-color__meta"><b data-var="--text"></b><span>--text · основной текст</span></div></div>
+            <div class="kit-color"><div class="kit-color__chip" style="height:64px;background:var(--muted)"></div><div class="kit-color__meta"><b data-var="--muted"></b><span>--muted · второстепенный текст</span></div></div>
+            <div class="kit-color"><div class="kit-color__chip" style="height:64px;background:var(--tint)"></div><div class="kit-color__meta"><b data-var="--tint"></b><span>--tint · фон серых секций</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ТИПОГРАФИКА ===== -->
+    <section class="kit-section" id="type">
+      <div class="container">
+        <h2>Типографика</h2>
+        <p class="kit-lead">Фирменный шрифт — TT Travels Text (нужна веб-лицензия). Сейчас на сайте — альтернативный шрифт по брендбуку: Montserrat, начертания Regular, Medium, DemiBold, Bold.</p>
+        <div class="kit-panel">
+          <div class="kit-weights">
+            <span style="font-weight:400">Regular 400</span><span style="font-weight:500">Medium 500</span><span style="font-weight:600">DemiBold 600</span><span style="font-weight:700">Bold 700</span>
+          </div>
+        </div>
+        <div class="kit-panel">
+          <div class="kit-type"><div class="kit-type__meta"><b>Display / H1</b>--fs-display · 700</div><h1 style="margin:0">Управление средой</h1></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>H2</b>--fs-h2 · 700</div><h2 style="margin:0">Системы, с которыми мы работаем</h2></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>H3</b>--fs-h3 · 700</div><h3 style="margin:0">Тёплый балкон — ещё одна комната</h3></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>Eyebrow</b>.eyebrow · 600</div><span class="eyebrow" style="margin:0">Профильные системы Farin</span></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>Lead</b>--fs-lg · 400</div><p style="margin:0;font-size:var(--fs-lg)">Подберём систему под задачу и бюджет.</p></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>Body</b>--fs-base · 400</div><p style="margin:0">Изготавливаем по вашим размерам и устанавливаем окна и двери из ПВХ и алюминиевого профиля.</p></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>Small</b>--fs-sm · 400</div><p style="margin:0;font-size:var(--fs-sm)">Многокамерный профиль и энергосберегающие стеклопакеты.</p></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>Caption</b>--fs-xs · 400</div><p style="margin:0;font-size:var(--fs-xs);color:var(--muted)">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p></div>
+          <div class="kit-type"><div class="kit-type__meta"><b>Выделение</b>.hl</div><p style="margin:0;font-size:1.4rem;font-weight:700;color:var(--ink)">Окна, которые принесут <span class="hl">тепло и тишину</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ФИРМЕННАЯ ГРАФИКА ===== -->
+    <section class="kit-section" id="tokens">
+      <div class="container">
+        <h2>Фирменная графика</h2>
+        <p class="kit-lead">Панели прямоугольные и плоские: без теней, градиентов и скруглений. Форму задают овал и трапеция, фактуру — линейные паттерны.</p>
+        <div class="kit-panel">
+          <h3>Овал — тянется только по горизонтали</h3>
+          <div class="kit-row">
+            <div class="kit-token"><div class="kit-oval" style="width:108px"></div><span class="kit-label">исходный</span></div>
+            <div class="kit-token"><div class="kit-oval" style="width:min(300px,70vw)"></div><span class="kit-label"><code>border-image</code> — края не меняются</span></div>
+            <div class="kit-token"><div class="kit-oval--no" style="width:min(300px,70vw);height:80px"></div><span class="kit-label">нельзя: растянут целиком</span></div>
+          </div>
+        </div>
+        <div class="kit-panel">
+          <h3>Трапеция — наклон всегда 25°</h3>
+          <div class="kit-row" style="gap:32px">
+            <div class="kit-token"><div class="kit-trap"></div><span class="kit-label"><code>--slope</code> <span data-var="--slope"></span> = tan 25°</span></div>
+            <div class="kit-token"><img class="kit-photo" src="images/about.jpg" alt=""><span class="kit-label"><code>.about__photo</code>, <code>.hero__bgslide</code> — фотоконтейнер</span></div>
+          </div>
+        </div>
+        <div class="kit-panel">
+          <h3>Паттерны</h3>
+          <div class="kit-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+            <div class="kit-token"><div class="kit-pattern" style="background-image:url(images/ui/patterns/air-steel.svg)"></div><span class="kit-label">воздух · <code>air-steel.svg</code></span></div>
+            <div class="kit-token"><div class="kit-pattern kit-pattern--light" style="background-image:url(images/ui/patterns/sound-light.svg)"></div><span class="kit-label">звук · <code>sound-light.svg</code></span></div>
+            <div class="kit-token"><div class="kit-pattern" style="background-image:url(images/ui/patterns/light-steel.svg)"></div><span class="kit-label">свет · <code>light-steel.svg</code></span></div>
+            <div class="kit-token"><div class="kit-pattern kit-pattern--light" style="background-image:url(images/ui/patterns/warmth-light.svg)"></div><span class="kit-label">тепло · <code>warmth-light.svg</code></span></div>
+          </div>
+          <span class="kit-label" style="margin-top:16px">Каждый паттерн есть в двух цветах: <code>-steel</code> для тёмного фона и <code>-light</code> для белого. Файлы — <code>images/ui/</code>.</span>
+        </div>
+        <div class="kit-panel">
+          <h3>Отступы</h3>
+          <div class="kit-grid">
+            <div class="kit-token"><div class="kit-space" style="width:var(--gap)"></div><span class="kit-label"><code>--gap</code> <span data-var="--gap"></span> · между карточками</span></div>
+            <div class="kit-token"><div class="kit-space" style="width:var(--card-pad)"></div><span class="kit-label"><code>--card-pad</code> <span data-var="--card-pad"></span> · внутри карточки</span></div>
+            <div class="kit-token"><div class="kit-space" style="width:64px"></div><span class="kit-label"><code>--section-y</code> <span data-var="--section-y"></span> · сверху/снизу секции</span></div>
+            <div class="kit-token"><div class="kit-space" style="width:var(--header-h)"></div><span class="kit-label"><code>--header-h</code> <span data-var="--header-h"></span> · высота шапки</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КНОПКИ ===== -->
+    <section class="kit-section" id="buttons">
+      <div class="container">
+        <h2>Кнопки</h2>
+        <p class="kit-lead">Основная — Lime (одна главная кнопка на экран). Наведите курсор, чтобы увидеть состояние hover.</p>
+        <div class="kit-panel">
+          <h3>На светлом фоне</h3>
+          <div class="kit-row">
+            <div class="kit-item"><a href="#buttons" class="btn btn--accent">Бесплатный замер</a><span class="kit-label"><code>.btn.btn--accent</code></span></div>
+            <div class="kit-item"><a href="#buttons" class="btn btn--ghost">Рассчитать цену →</a><span class="kit-label"><code>.btn.btn--ghost</code></span></div>
+            <div class="kit-item"><a href="#buttons" class="btn btn--outline btn--sm header__cta">связаться</a><span class="kit-label"><code>.btn.btn--outline.btn--sm</code></span></div>
+            <div class="kit-item"><a href="#buttons" class="btn btn--accent btn--sm">Маленькая</a><span class="kit-label"><code>.btn--sm</code></span></div>
+            <div class="kit-item"><a href="#buttons" class="link">Узнать цену →</a><span class="kit-label"><code>.link</code></span></div>
+          </div>
+          <div style="max-width:360px;margin-top:20px"><a href="#buttons" class="btn btn--accent btn--block">Отправить заявку</a><span class="kit-label"><code>.btn--block</code> — во всю ширину (формы, мобильное меню)</span></div>
+        </div>
+        <div class="kit-panel">
+          <h3>Иконки-кнопки</h3>
+          <div class="kit-row">
+            <div class="kit-item"><button class="icon-btn" aria-label="Назад"><svg viewBox="0 0 25 20"><path d="M14.6 5.6L10.2 10l4.4 4.4"/></svg></button><span class="kit-label"><code>.icon-btn</code></span></div>
+            <div class="kit-item"><button class="icon-btn" aria-label="Вперёд"><svg viewBox="0 0 25 20"><path d="M10.4 5.6l4.4 4.4-4.4 4.4"/></svg></button><span class="kit-label"><code>.icon-btn</code></span></div>
+            <div class="kit-item"><button class="icon-btn" disabled aria-label="Недоступно"><svg viewBox="0 0 25 20"><path d="M10.4 5.6l4.4 4.4-4.4 4.4"/></svg></button><span class="kit-label"><code>:disabled</code></span></div>
+            <div class="kit-item"><a href="#buttons" class="icon-btn icon-btn--line" aria-label="Позвонить"><svg viewBox="0 0 25 20"><path d="M8.9 4.4h2.3l1.1 2.9-1.5 1.2c.7 1.5 1.7 2.5 3.2 3.2l1.2-1.5 2.9 1.1v2.3c0 1-.8 1.7-1.8 1.6-4.8-.5-8.5-4.2-9-9 0-1 .7-1.8 1.6-1.8z"/></svg></a><span class="kit-label"><code>.icon-btn--line</code></span></div>
+          </div>
+        </div>
+        <div class="kit-panel kit-panel--dark hero" style="min-height:0;padding:28px;display:block;overflow:visible">
+          <h3>На тёмном фоне (внутри <code class="kit-code">.hero</code>)</h3>
+          <div class="kit-row">
+            <div class="kit-item"><a href="#buttons" class="btn btn--accent">Записаться на замер</a><span class="kit-label"><code>.btn--accent</code></span></div>
+            <div class="kit-item"><a href="#buttons" class="btn btn--ghost">Рассчитать цену →</a><span class="kit-label"><code>.hero .btn--ghost</code></span></div>
+            <div class="kit-item"><button class="icon-btn icon-btn--glass" aria-label="Вперёд"><svg viewBox="0 0 25 20"><path d="M10.4 5.6l4.4 4.4-4.4 4.4"/></svg></button><span class="kit-label"><code>.icon-btn--glass</code></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ПЕРЕКЛЮЧАТЕЛИ ===== -->
+    <section class="kit-section" id="switch">
+      <div class="container">
+        <h2>Переключатели</h2>
+        <p class="kit-lead">Фильтры и вкладки — <code class="kit-code">.switch</code>; выбор в форме (радиокнопки) — <code class="kit-code">.seg</code>, выглядит так же. Активный вариант — овал Lime.</p>
+        <div class="kit-panel">
+          <div class="kit-row" style="align-items:flex-start">
+            <div class="kit-item">
+              <div class="switch" role="tablist"><button class="switch__btn is-active">Все</button><button class="switch__btn">ПВХ</button><button class="switch__btn">Алюминий</button></div>
+              <span class="kit-label"><code>.switch</code> + <code>.switch__btn.is-active</code></span>
+            </div>
+            <div class="kit-item" style="min-width:min(300px,100%)">
+              <div class="seg"><input type="radio" name="kit-seg" id="kit-s1" checked><label for="kit-s1">Окно</label><input type="radio" name="kit-seg" id="kit-s2"><label for="kit-s2">Дверь</label></div>
+              <span class="kit-label"><code>.seg</code> — радиокнопки</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== МЕТКИ ===== -->
+    <section class="kit-section" id="tags">
+      <div class="container">
+        <h2>Метки</h2>
+        <div class="kit-panel">
+          <h3>Теги <code class="kit-code">.tag</code></h3>
+          <div class="kit-row">
+            <div class="kit-item"><span class="tag">ПВХ</span><span class="kit-label"><code>.tag</code></span></div>
+            <div class="kit-item"><span class="tag tag--dark">Тёплая</span><span class="kit-label"><code>.tag--dark</code></span></div>
+            <div class="kit-item"><span class="tag tag--muted">Алюминий</span><span class="kit-label"><code>.tag--muted</code></span></div>
+          </div>
+        </div>
+        <div class="kit-panel kit-panel--dark">
+          <h3>Чипы на тёмном фоне <code class="kit-code">.chip</code></h3>
+          <div class="hero__chips"><span class="chip">−40% теплопотерь</span><span class="chip">До 42 дБ шумоизоляции</span></div>
+        </div>
+        <div class="kit-panel">
+          <h3>Список с галочками <code class="kit-code">.checks</code></h3>
+          <ul class="checks" style="margin:0"><li>Профиль 5–7 камер</li><li>Белый цвет и ламинация</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ФОРМЫ ===== -->
+    <section class="kit-section" id="forms">
+      <div class="container">
+        <h2>Формы</h2>
+        <div class="kit-panel">
+          <div class="kit-grid kit-grid--wide">
+            <div class="field"><label for="k1">Ваше имя</label><input type="text" id="k1" placeholder="Например, Фирдавс"></div>
+            <div class="field"><label for="k2">Телефон</label><input type="tel" id="k2" placeholder="+992 __ ___ __ __"></div>
+            <div class="field"><label for="k3">Что вас интересует?</label><select id="k3"><option>Окна ПВХ</option><option>Алюминиевые окна</option></select></div>
+            <div class="field has-error"><label for="k4">Ошибка</label><input type="tel" id="k4" value="+992 90"><small class="error">Введите корректный номер телефона</small></div>
+            <div class="field" style="grid-column:1/-1"><label for="k5">Комментарий</label><textarea id="k5" rows="3" placeholder="Количество окон, адрес, удобное время..."></textarea></div>
+            <label class="check"><input type="checkbox" checked><span>С монтажом</span></label>
+          </div>
+          <span class="kit-label"><code>.field</code> · <code>.field.has-error</code> · <code>.check</code> — в фокусе у поля появляется внутреннее свечение</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КАРТОЧКИ ===== -->
+    <section class="kit-section" id="cards">
+      <div class="container">
+        <h2>Карточки</h2>
+        <p class="kit-lead">Все карточки построены на одной основе: плоская прямоугольная панель с фоном <code class="kit-code">--card</code> — светло-серым на белой секции и белым на серой.</p>
+
+        <div class="kit-grid kit-grid--wide">
+          <div class="kit-item">
+            <article class="adv">
+              <div class="adv__icon"><svg viewBox="0 0 25 20"><path d="M12.5 3.6l4.8 1.8v4.2c0 3-2 5.2-4.8 6.6-2.8-1.4-4.8-3.6-4.8-6.6V5.4zM10.2 9.6l1.8 1.8 3-3.4"/></svg></div>
+              <h3>Гарантия 10 лет</h3>
+              <p>Официальная гарантия на профиль, фурнитуру и монтажные работы.</p>
+            </article>
+            <span class="kit-label"><code>.adv</code> + <code>.adv__icon</code></span>
+          </div>
+          <div class="kit-item">
+            <article class="product" style="width:100%">
+              <div class="product__img"><img src="images/pvc-windows.jpg" alt="" width="900" height="600"></div>
+              <div class="product__body">
+                <span class="tag">ПВХ</span>
+                <h3>Окна ПВХ</h3>
+                <p>Поворотно-откидные окна для квартир и частных домов.</p>
+                <div class="product__foot"><span class="price">от 650 сомони/м²</span><a href="#cards" class="link">Заказать →</a></div>
+              </div>
+            </article>
+            <span class="kit-label"><code>.product</code></span>
+          </div>
+          <div class="kit-item">
+            <article class="system" style="width:100%">
+              <div class="system__media"><img src="images/systems/le-80.jpg" alt="" width="1000" height="750"></div>
+              <div class="system__body">
+                <div class="system__top"><span class="system__type">Алюминий</span><span class="tag tag--muted">Окна и двери</span></div>
+                <h3 class="system__name">LE 80</h3>
+                <p class="system__kind">Оконно-дверная система</p>
+                <ul class="system__key">
+                  <li><strong>80<small>мм</small></strong><span>Глубина профиля</span></li>
+                  <li><strong><small>до</small>60<small>мм</small></strong><span>Заполнение</span></li>
+                  <li><strong>34<small>мм</small></strong><span>Термомост</span></li>
+                </ul>
+                <div class="swatches">
+                  <span class="swatches__label">Цвета профиля</span>
+                  <ul class="swatches__list">
+                    <li><span class="swatch" style="--c:#2E1A11;display:block"></span></li>
+                    <li><span class="swatch" style="--c:#373E44;display:block"></span></li>
+                    <li><span class="swatch" style="--c:#0A0A0A;display:block"></span></li>
+                    <li><span class="swatch" style="--c:#A7ABB6;display:block"></span></li>
+                    <li><span class="swatch swatch--wood" style="--c:#774F2B;--c2:#56391f;display:block"></span></li>
+                  </ul>
+                </div>
+                <a href="#cards" class="link">Узнать цену →</a>
+              </div>
+            </article>
+            <span class="kit-label"><code>.system</code> — генерируется из <code>data/systems.json</code></span>
+          </div>
+        </div>
+
+        <div class="kit-grid kit-grid--wide" style="margin-top:16px">
+          <div class="kit-item">
+            <figure class="review card" style="width:100%">
+              <div class="stars" aria-label="5 звёзд">★★★★★</div>
+              <blockquote>«Поставили окна ПВХ во всей квартире. Зимой стало заметно теплее».</blockquote>
+              <figcaption><b>Дилшод Р.</b><span>Душанбе</span></figcaption>
+            </figure>
+            <span class="kit-label"><code>.review.card</code></span>
+          </div>
+          <div class="kit-item">
+            <div class="about__facts" style="width:100%">
+              <div class="fact"><strong>12</strong><span>лет на рынке</span></div>
+              <div class="fact fact--accent"><strong>8 500+</strong><span>довольных клиентов</span></div>
+            </div>
+            <span class="kit-label"><code>.fact</code> · <code>.fact--accent</code></span>
+          </div>
+          <div class="kit-item">
+            <ul class="stats__card" style="grid-template-columns:1fr 1fr;width:100%">
+              <li class="stats__item"><strong><span>12</span></strong><span>лет на рынке</span></li>
+              <li class="stats__item"><strong><span>10</span><em class="unit">лет</em></strong><span>гарантии</span></li>
+            </ul>
+            <span class="kit-label"><code>.stats__card</code> — статистика под hero</span>
+          </div>
+        </div>
+
+        <div class="kit-panel kit-panel--dark" style="margin-top:16px">
+          <h3>На тёмной секции</h3>
+          <ol class="steps" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+            <li class="step"><span class="step__num">01</span><h3>Заявка</h3><p>Оставьте заявку — свяжемся в течение 15 минут.</p></li>
+            <li class="step"><span class="step__num">02</span><h3>Бесплатный замер</h3><p>Мастер приедет в удобное время.</p></li>
+          </ol>
+          <span class="kit-label"><code>.step</code> внутри <code>.section--dark</code></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ИНДИКАТОРЫ ===== -->
+    <section class="kit-section" id="indicators">
+      <div class="container">
+        <h2>Индикаторы</h2>
+        <div class="kit-panel">
+          <h3>Шкала сравнения <code class="kit-code">.meter</code></h3>
+          <div class="is-visible" style="display:grid;gap:14px;max-width:420px">
+            <b class="meter" style="--v:90%"></b>
+            <b class="meter meter--alu" style="--v:70%"></b>
+          </div>
+        </div>
+        <div class="kit-panel">
+          <h3>Прогресс карусели <code class="kit-code">.carousel__progress</code></h3>
+          <div class="carousel__progress" style="max-width:420px;margin:0"><span style="width:40%"></span></div>
+        </div>
+        <div class="kit-panel kit-panel--dark hero" style="min-height:0;padding:28px;display:block;overflow:visible">
+          <h3>Точки hero <code class="kit-code">.hero__dot</code></h3>
+          <div class="hero__dots"><button class="hero__dot" style="width:72px" aria-label="Активный"><span style="width:60%"></span></button><button class="hero__dot" aria-label="Слайд"><span></span></button><button class="hero__dot" aria-label="Слайд"><span></span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ИКОНКИ ===== -->
+    <section class="kit-section" id="icons">
+      <div class="container">
+        <h2>Иконки</h2>
+        <p class="kit-lead">Линейные иконки на модуле 25×20 с обводкой в 1 модуль, внутри овала Lime.</p>
+        <div class="kit-panel">
+          <div class="kit-row">
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><path d="M8.9 5c0 2.4 1 2.4 1 4.4s-1.3 2.4-1.3 3.9.6 1.2.6 1.9M12.4 5c0 2.4 1 2.4 1 4.4s-1.3 2.4-1.3 3.9.6 1.2.6 1.9M15.9 5c0 2.4 1 2.4 1 4.4s-1.3 2.4-1.3 3.9.6 1.2.6 1.9"/></svg></div><span class="kit-label">тепло</span></div>
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><path d="M7.5 7.6v4.6M9.7 8l6.7-3.7v11.2l-6.7-3.7z"/></svg></div><span class="kit-label">шум</span></div>
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><path d="M8.3 9h8.4v6.6H8.3zM10 9V6.8a2.5 2.5 0 0 1 5 0V9M12.5 11.4v1.8"/></svg></div><span class="kit-label">замок</span></div>
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><path d="M12.5 3.6l4.8 1.8v4.2c0 3-2 5.2-4.8 6.6-2.8-1.4-4.8-3.6-4.8-6.6V5.4zM10.2 9.6l1.8 1.8 3-3.4"/></svg></div><span class="kit-label">гарантия</span></div>
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><path d="M8.9 4.4h2.3l1.1 2.9-1.5 1.2c.7 1.5 1.7 2.5 3.2 3.2l1.2-1.5 2.9 1.1v2.3c0 1-.8 1.7-1.8 1.6-4.8-.5-8.5-4.2-9-9 0-1 .7-1.8 1.6-1.8z"/></svg></div><span class="kit-label">телефон</span></div>
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><path d="M18.5 4.6l-12 4.6 4 1.8 1.8 4.6zM10.5 11l8-6.4"/></svg></div><span class="kit-label">telegram</span></div>
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><path d="M12.5 16.2L8 9.8V4.6h9v5.2zM11.2 8h2.6"/></svg></div><span class="kit-label">адрес</span></div>
+            <div class="kit-item"><div class="adv__icon" style="margin:0"><svg viewBox="0 0 25 20"><circle cx="12.5" cy="10" r="5.4"/><path d="M12.5 6.8V10l2.2 1.4"/></svg></div><span class="kit-label">время</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container kit-foot">
+      Farin UI Kit · компоненты берутся из <code class="kit-code">styles.css</code> · цвета, шрифт и логотип — по брендбуку Farin.
+    </div>
+  </main>
+
+  <script>
+    // Показываем фактические значения CSS-переменных (HEX и размеры читаются из styles.css)
+    const rootStyle = getComputedStyle(document.documentElement);
+    document.querySelectorAll("[data-var]").forEach((el) => {
+      const v = rootStyle.getPropertyValue(el.dataset.var).trim();
+      el.textContent = v.startsWith("#") ? v.toUpperCase() : v;
+    });
+  </script>
+</body>
+</html>
