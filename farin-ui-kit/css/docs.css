@@ -1,4 +1,4 @@
-/* Faqat shu ko'rgazma sahifasi uchun. Loyihaga ulash shart emas. */
+/* For this showcase page only. No need to include it in a project. */
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 .d-top { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--farin-light); }
 .d-cover { min-height: min(86vh, 860px); display: flex; flex-direction: column; justify-content: space-between; gap: 64px; padding: clamp(24px, 4.3vw, 82px); }

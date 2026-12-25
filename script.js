@@ -1,20 +1,20 @@
-/* ================== SOZLAMALAR ================== */
+/* ================== SETTINGS ================== */
 const CONFIG = {
-  // 1 m² uchun narx (somoni). O'zingizning narxlaringizga almashtiring.
+  // Price per m² (somoni). Replace with your own prices.
   prices: {
     pvc: { window: 650, door: 800 },
     alu: { window: 950, door: 1200 },
   },
-  installPerM2: 80,       // o'rnatish narxi, somoni/m²
-  minArea: 1,             // bitta mahsulot uchun minimal hisoblanadigan maydon, m²
+  installPerM2: 80,       // installation price, somoni/m²
+  minArea: 1,             // minimum billable area per item, m²
 
-  // Arizalarni qabul qiluvchi backend manzili (masalan, Telegram botga yuboruvchi server).
-  // Bo'sh qoldirilsa — demo rejimi: forma ariza qabul qilmaydi va buni foydalanuvchiga aytadi.
-  // DIQQAT: Telegram bot tokenini bu yerga (frontendga) yozmang — u hammaga ko'rinadi.
+  // URL of the backend that receives requests (for example, a server that forwards them to a Telegram bot).
+  // Leave empty for demo mode: the form accepts no requests and tells the user so.
+  // WARNING: never put the Telegram bot token here (in the frontend), everyone can see it.
   leadEndpoint: "",
 };
 
-/* ================== HEADER / MENYU ================== */
+/* ================== HEADER / MENU ================== */
 const header = document.getElementById("header");
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
@@ -34,7 +34,7 @@ nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMe
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
 
-/* ================== HERO KARUSEL ================== */
+/* ================== HERO CAROUSEL ================== */
 (function heroCarousel() {
   const hero = document.getElementById("hero");
   if (!hero) return;
@@ -57,28 +57,28 @@ window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => { if (
       d.classList.remove("is-active");
       d.removeAttribute("aria-current");
       if (k === idx) {
-        void d.offsetWidth; // progress animatsiyasini qayta boshlash
+        void d.offsetWidth; // restart the progress animation
         d.classList.add("is-active");
         d.setAttribute("aria-current", "true");
       }
     });
   }
 
-  // Avtomatik almashish: progress chizig'i to'lganda keyingi slayd
+  // Autoplay: next slide when the progress bar fills up
   dots.forEach((d) => d.querySelector("span").addEventListener("animationend", () => go(idx + 1)));
   dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
   hero.querySelectorAll(".hero__arrow").forEach((b) =>
     b.addEventListener("click", () => go(idx + Number(b.dataset.dir)))
   );
 
-  // Pauza: sichqoncha ustida yoki fokus ichida bo'lsa
+  // Pause while hovered or while focus is inside
   const pause = (on) => hero.classList.toggle("is-paused", on);
   hero.addEventListener("mouseenter", () => pause(true));
   hero.addEventListener("mouseleave", () => pause(false));
   hero.addEventListener("focusin", () => pause(true));
   hero.addEventListener("focusout", () => pause(false));
 
-  // Telefonda barmoq bilan surish
+  // Swipe on touch screens
   const media = hero;
   let x0 = null, y0 = null;
   media.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
@@ -91,7 +91,7 @@ window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => { if (
   });
 })();
 
-/* ================== MAHSULOT FILTRI ================== */
+/* ================== PRODUCT FILTER ================== */
 const tabs = document.querySelectorAll(".tab");
 const products = document.querySelectorAll(".product");
 tabs.forEach((tab) =>
@@ -102,7 +102,7 @@ tabs.forEach((tab) =>
   })
 );
 
-/* ================== ISHLAR (portfolio, faqat bosh sahifada) ================== */
+/* ================== WORKS (portfolio, home page only) ================== */
 (function () {
   const grid = document.getElementById("worksGrid");
   if (!grid) return;
@@ -171,7 +171,7 @@ tabs.forEach((tab) =>
   dialog.addEventListener("click", (e) => {
     const step = e.target.closest("[data-step]");
     if (step) show(photo + +step.dataset.step);
-    else if (e.target === dialog || e.target.closest("[data-close]")) dialog.close(); // fon yoki "Закрыть"
+    else if (e.target === dialog || e.target.closest("[data-close]")) dialog.close(); // the backdrop or the close button
   });
   dialog.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") show(photo - 1);
@@ -184,7 +184,7 @@ tabs.forEach((tab) =>
   });
 })();
 
-/* ================== KARUSEL (profil tizimlari) ================== */
+/* ================== CAROUSEL (profile systems) ================== */
 document.querySelectorAll("[data-carousel]").forEach((root) => {
   const track = root.querySelector(".carousel__track");
   const prev = root.querySelector("[data-prev]");
@@ -201,7 +201,7 @@ document.querySelectorAll("[data-carousel]").forEach((root) => {
   const atStart = () => track.scrollLeft <= 2;
   const atEnd = () => track.scrollLeft >= maxX() - 2;
 
-  // Chetdami — bosish paytida joyida tekshiriladi (eskirgan holat bosishni to'smaydi)
+  // Whether we are at an edge is checked on click (so stale state never blocks a click)
   prev.addEventListener("click", () => { if (!atStart()) track.scrollBy({ left: -step(), behavior: "smooth" }); });
   next.addEventListener("click", () => { if (!atEnd()) track.scrollBy({ left: step(), behavior: "smooth" }); });
 
@@ -213,8 +213,8 @@ document.querySelectorAll("[data-carousel]").forEach((root) => {
     });
   }
 
-  // PVC / Alyuminiy: guruhning birinchi kartochkasiga o'tish
-  let jumping = null; // o'tish davomida faol tab sakrab turmasligi uchun
+  // PVC / Aluminium: go to the first card of the group
+  let jumping = null; // keeps the active tab from flickering during the scroll
   jumps.forEach((btn) =>
     btn.addEventListener("click", () => {
       const first = track.querySelector(`[data-group="${btn.dataset.jump}"]`);
@@ -233,20 +233,20 @@ document.querySelectorAll("[data-carousel]").forEach((root) => {
     setBtn(next, atEnd());
     root.classList.toggle("is-static", max <= 2);
 
-    // Progress chizig'i: ko'rinib turgan qism va uning o'rni
+    // Progress bar: the visible part and its position
     const ratio = track.clientWidth / track.scrollWidth;
     bar.style.width = `${ratio * 100}%`;
     bar.style.transform = `translateX(${max > 0 ? (x / max) * (1 / ratio - 1) * 100 : 0}%)`;
 
-    // Faol guruh: ko'rinishdagi birinchi kartochka qaysi guruhga tegishli
+    // Active group: the group of the first visible card
     const visible = cards.find((c) => c.offsetLeft + c.offsetWidth / 2 >= x + padL()) || cards[0];
     const group = atEnd() ? cards[cards.length - 1].dataset.group : visible.dataset.group;
     if (!jumping) setGroup(group);
   }
 
-  // Holat scroll hodisasining o'zida yangilanadi (hisob yengil; rAF'ga bog'liq emas)
+  // State is updated right in the scroll event (the work is cheap; no dependency on rAF)
   track.addEventListener("scroll", update, { passive: true });
-  // Aylantirish tugagach: tabni yakuniy holatga keltirish
+  // When scrolling ends: settle the tab state
   let idle = 0;
   const settle = () => { jumping = null; update(); };
   track.addEventListener("scrollend", settle);
@@ -255,9 +255,9 @@ document.querySelectorAll("[data-carousel]").forEach((root) => {
   update();
 });
 
-/* ================== RANG NAMUNALARI ================== */
-// Namuna ustiga kelinganda / fokusda / bosilganda ostida rang kodi va nomi ko'rinadi.
-// Bosilgan namuna "qadab qo'yiladi" — sichqoncha ketganda ham o'sha rang ko'rinib turadi.
+/* ================== COLOUR SWATCHES ================== */
+// Hovering, focusing or clicking a swatch shows its colour code and name below.
+// A clicked swatch is pinned: its colour stays shown after the pointer leaves.
 document.querySelectorAll("[data-swatches]").forEach((box) => {
   const name = box.querySelector(".swatches__name");
   const swatches = box.querySelectorAll(".swatch");
@@ -275,13 +275,13 @@ document.querySelectorAll("[data-swatches]").forEach((box) => {
   box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget)) show(pinned); });
 });
 
-// "Buyurtma" tugmasi bosilganda formadagi qiziqishni avtomatik tanlash
+// Clicking an order link preselects the matching option in the form
 const interest = document.getElementById("interest");
 document.querySelectorAll("[data-product]").forEach((link) =>
   link.addEventListener("click", () => { interest.value = link.dataset.product; })
 );
 
-/* ================== KALKULYATOR (faqat bosh sahifada) ================== */
+/* ================== CALCULATOR (home page only) ================== */
 const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n / 10) * 10).replace(/,/g, " ");
 const calcForm = document.getElementById("calcForm");
 if (calcForm) {
@@ -332,14 +332,14 @@ document.getElementById("calcCta").addEventListener("click", () => {
 
 }
 
-/* ================== ARIZA FORMASI ================== */
+/* ================== LEAD FORM ================== */
 const leadForm = document.getElementById("leadForm");
 const phone = document.getElementById("phone");
 const phoneError = document.getElementById("phoneError");
 
-// Xatoni ko'rsatish/yashirish: ko'rinishi (.has-error) va ekran o'quvchi uchun holati birga o'zgaradi
+// Show/hide the error: its look (.has-error) and its screen reader state change together
 function setPhoneError(on) {
-  // Fokus allaqachon maydonda bo'lsa (Enter bosilganda), bog'langan matn qayta o'qilmaydi — role="alert" uni aytadi
+  // If focus is already in the field (Enter was pressed), the linked text is not read again, so role="alert" announces it
   if (on && document.activeElement === phone) phoneError.setAttribute("role", "alert");
   else phoneError.removeAttribute("role");
   phone.closest(".field").classList.toggle("has-error", on);
@@ -352,7 +352,7 @@ function setPhoneError(on) {
   }
 }
 
-// Telefon maskasi (Tojikiston): +992 90 123 45 67
+// Phone mask (Tajikistan): +992 90 123 45 67
 phone.addEventListener("input", () => {
   let d = phone.value.replace(/\D/g, "");
   if (!d.startsWith("992")) d = "992" + d;
@@ -372,10 +372,10 @@ leadForm.addEventListener("submit", async (e) => {
     return;
   }
 
-  // Demo rejimi: leadEndpoint bo'sh ekan, ariza qabul qilinmaydi va ma'lumot hech qayerga yuborilmaydi
+  // Demo mode: while leadEndpoint is empty, no request is accepted and no data is sent anywhere
   if (!CONFIG.leadEndpoint) {
     const box = document.getElementById("leadSuccess");
-    box.querySelector(".lead__success-icon")?.remove(); // ✓ belgisi "qabul qilindi" degan ma'noni beradi
+    box.querySelector(".lead__success-icon")?.remove(); // a ✓ would suggest the request was accepted
     box.querySelector("h3").textContent = "Это демо-версия сайта";
     box.querySelector("p").textContent = "Форма пока не принимает заявки. Ваши данные никуда не отправлены.";
     box.hidden = false;
@@ -405,8 +405,8 @@ leadForm.addEventListener("submit", async (e) => {
   }
 });
 
-/* ================== ANIMATSIYALAR ================== */
-// Raqamlar sanog'i
+/* ================== ANIMATIONS ================== */
+// Count-up numbers
 function countUp(el) {
   const target = +el.dataset.count;
   const suffix = el.dataset.suffix || "";

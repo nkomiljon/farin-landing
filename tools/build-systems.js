@@ -1,24 +1,24 @@
 #!/usr/bin/env node
 /*
  * data/systems.json ->
- *   1) index.html dagi "Профильные системы" karuseli
- *   2) systems/<id>.html — har bir tizimning alohida sahifasi
+ *   1) the profile systems carousel in index.html
+ *   2) systems/<id>.html, a separate page for each system
  *
- * Ishlatish (loyiha papkasida):
+ * Usage (from the project folder):
  *   node tools/build-systems.js
  *
- * JSON o'zgarganda shu buyruqni qayta ishga tushiring. Kartochkalar index.html dagi
- * <!-- systems:start --> va <!-- systems:end --> belgilari orasiga yoziladi;
- * u yerni qo'lda tahrirlamang — keyingi ishga tushirishda qayta yoziladi.
+ * Run it again whenever the JSON changes. Cards are written to index.html between the
+ * <!-- systems:start --> and <!-- systems:end --> markers;
+ * do not edit that part by hand, the next run overwrites it.
  *
- * systems/ papkasidagi sahifalar ham to'liq shu yerda yasaladi — ularni ham qo'lda tahrirlamang.
- * Sahifalarning shapkasi va footeri index.html dan olinadi: u yerda o'zgartirib, buyruqni qayta ishga tushiring.
+ * The pages in systems/ are fully generated here too, so do not edit them by hand either.
+ * Their header and footer come from index.html: change them there and run the command again.
  *
- * Rang namunalari data/colors.json dan olinadi va faqat "appliesTo" dagi materialdagi
- * tizimlarga (hozir — alyuminiy) qo'yiladi.
+ * Colour swatches come from data/colors.json and are added only to systems made of
+ * the "appliesTo" material (currently aluminium).
  *
- * Tizimga surat qo'shish: JSON'dagi tizimga "image": "images/systems/le-80.jpg"
- * maydonini qo'shing (ixtiyoriy). Surat bo'lmasa, kartochka suratsiz chiqadi.
+ * To add a photo to a system, give it an "image": "images/systems/le-80.jpg" field
+ * in the JSON (optional). Without one, a profile diagram is drawn instead.
  */
 const fs = require("fs");
 const path = require("path");
@@ -31,11 +31,11 @@ const END = "<!-- systems:end -->";
 
 const { systems } = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
-// Rang palitrasi (ixtiyoriy): data/colors.json — "appliesTo" dagi materialdagi tizimlarga qo'yiladi
+// Colour palette (optional): data/colors.json, applied to systems made of the "appliesTo" material
 const colorsPath = path.join(root, "data", "colors.json");
 const palette = fs.existsSync(colorsPath) ? JSON.parse(fs.readFileSync(colorsPath, "utf8")) : null;
 
-// HEX rangni to'qroq qilish (yog'och teksturasi chiziqlari uchun)
+// Darken a HEX colour (for the wood texture stripes)
 function darken(hex, k = 0.72) {
   const n = parseInt(hex.slice(1), 16);
   const ch = (v) => Math.round(v * k).toString(16).padStart(2, "0");
@@ -61,12 +61,12 @@ ${items}
                 </div>`;
 }
 
-// JSON'dagi material -> karuseldagi guruh va yorliqlar
+// Material in the JSON -> carousel group and label
 const MATERIAL = {
   aluminum: { group: "alu", label: "Алюминий" },
   pvc: { group: "pvc", label: "ПВХ" },
 };
-// Tizim turi -> qisqa teg va formadagi "Что вас интересует?" qiymati
+// System type -> short tag and the value of the "interest" field in the form
 function kindOf(type) {
   const t = type.toLowerCase();
   if (t.includes("фасад")) return { tag: "Фасад", product: "Фасад / витрина" };
@@ -75,7 +75,7 @@ function kindOf(type) {
 }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-// 2400 -> "2 400", 14.8 -> "14,8" (bo'shliq — bo'linmas)
+// 2400 -> "2 400", 14.8 -> "14,8" (with a non-breaking space)
 const num = (n) => {
   const [int, frac] = String(n).split(".");
   return int.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + (frac ? "," + frac : "");
@@ -83,7 +83,7 @@ const num = (n) => {
 
 const pageUrl = (s) => `systems/${encodeURIComponent(s.id)}.html`;
 
-// Uchta asosiy ko'rsatkich: karuselda ham, tizim sahifasida ham bir xil
+// Three key figures: the same in the carousel and on the system page
 const keyFigures = (s) => `<ul class="system__key">
                   <li><strong>${num(s.profileDepth)}<small>мм</small></strong><span>Глубина профиля</span></li>
                   <li><strong><small>до</small>${num(s.glazingMax)}<small>мм</small></strong><span>Заполнение</span></li>
@@ -113,7 +113,7 @@ function card(s) {
                 <img src="${esc(s.image)}" alt="Сечение профиля ${esc(s.name)}" loading="lazy" width="1000" height="750">
               </div>`
     : s.chambers
-      // Rasm yo'q bo'lsa — JSON'dagi kamera soni bo'yicha profil sxemasi
+      // No image: a profile diagram based on the number of chambers in the JSON
       ? `
               <div class="system__media system__media--schema" aria-hidden="true">
                 <div class="schema">
@@ -137,7 +137,7 @@ ${specs}
             </article>`;
 }
 
-// Tablar tartibi bo'yicha guruhlash: avval alyuminiy, keyin PVC (JSON ichidagi tartib saqlanadi)
+// Group in tab order: aluminium first, then PVC (the order within the JSON is kept)
 const order = ["alu", "pvc"];
 const sorted = [...systems].sort(
   (a, b) => order.indexOf(MATERIAL[a.material].group) - order.indexOf(MATERIAL[b.material].group)
@@ -151,8 +151,8 @@ const out = html.slice(0, a + START.length) + "\n" + sorted.map(card).join("\n\n
 fs.writeFileSync(htmlPath, out);
 console.log(`OK: ${sorted.length} ta tizim karuselga yozildi (${sorted.map((s) => s.name).join(", ")})`);
 
-/* ================== TIZIM SAHIFALARI: systems/<id>.html ================== */
-// Taxminiy narx — index.html dagi "Продукция" bo'limidagi narxlar bilan bir xil bo'lsin
+/* ================== SYSTEM PAGES: systems/<id>.html ================== */
+// Approximate prices: keep them equal to the ones in the products section of index.html
 const PRICE = {
   "Окна ПВХ": "от 650 сомони/м²",
   "Алюминиевые окна": "от 950 сомони/м²",
@@ -167,18 +167,18 @@ const ICONS = {
   shield: '<path d="M12.5 3.6l4.8 1.8v4.2c0 3-2 5.2-4.8 6.6-2.8-1.4-4.8-3.6-4.8-6.6V5.4zM10.2 9.6l1.8 1.8 3-3.4"/>',
 };
 
-// index.html dan umumiy bloklarni olib, yo'llarni systems/ papkasiga moslash
+// Take shared blocks from index.html and adjust their paths for the systems/ folder
 function shared(src, tag) {
   const m = src.match(new RegExp(`<${tag} class="${tag}"[\\s\\S]*?</${tag}>`));
   if (!m) throw new Error(`index.html da <${tag}> topilmadi`);
   return m[0]
     .replace(/ data-product="[^"]*"/g, "")
-    .replace(/href="#contact" class="btn/g, 'href="#price" class="btn') // tugmalar shu sahifadagi formaga olib boradi
+    .replace(/href="#contact" class="btn/g, 'href="#price" class="btn') // buttons lead to the form on the same page
     .replace(/href="#(?!price")([^"]*)"/g, (_, h) => `href="../index.html${h ? "#" + h : ""}"`)
     .replace(/src="images\//g, 'src="../images/');
 }
 
-// Eng katta stvorka sxemasi: barcha sahifalarda bir xil masshtab (1 px = 10 mm)
+// Diagram of the largest sash: same scale on every page (1 px = 10 mm)
 function sashDrawing(s) {
   const k = 1 / 10, w = s.maxSashWidth * k, h = s.maxSashHeight * k, x = 64, y = 12;
   const W = x + w + 12, H = y + h + 48;
@@ -238,7 +238,7 @@ function page(s, header, footer) {
 
   return `<!DOCTYPE html>
 <html lang="ru">
-<!-- Bu fayl tools/build-systems.js tomonidan yasalgan. Qo'lda tahrirlamang. -->
+<!-- Generated by tools/build-systems.js. Do not edit by hand. -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -256,7 +256,7 @@ function page(s, header, footer) {
   ${header}
 
   <main>
-    <!-- ===== TIZIM: asosiy ma'lumot ===== -->
+    <!-- ===== SYSTEM: overview ===== -->
     <section class="sys-hero section--tint">
       <div class="container">
         <nav aria-label="Навигационная цепочка">
@@ -282,7 +282,7 @@ function page(s, header, footer) {
       </div>
     </section>
 
-    <!-- ===== AFZALLIKLAR ===== -->
+    <!-- ===== ADVANTAGES ===== -->
     <section class="section">
       <div class="container">
         <div class="section__head"><h2>Почему ${name}</h2></div>
@@ -296,7 +296,7 @@ ${s.features.map((f) => `          <article class="adv">
       </div>
     </section>
 
-    <!-- ===== XUSUSIYATLAR ===== -->
+    <!-- ===== SPECIFICATIONS ===== -->
     <section class="section section--tint" id="specs">
       <div class="container">
         <div class="section__head"><h2>Технические характеристики</h2></div>
@@ -314,7 +314,7 @@ ${specRows(s).map(([k, v, note]) => `              <tr><th scope="row">${k}<smal
       </div>
     </section>
 
-    <!-- ===== QO'LLANISH VA RANGLAR ===== -->
+    <!-- ===== USES AND COLOURS ===== -->
     <section class="section">
       <div class="container sys-info">
         <div>
@@ -329,7 +329,7 @@ ${s.uses.map((u) => `            <li>${esc(u)}</li>`).join("\n")}
       </div>
     </section>
 
-    <!-- ===== TAQQOSLASH ===== -->
+    <!-- ===== COMPARISON ===== -->
     <section class="section section--tint" id="compare">
       <div class="container">
         <div class="section__head">
@@ -357,7 +357,7 @@ ${[
       </div>
     </section>
 
-    <!-- ===== NARX VA ARIZA ===== -->
+    <!-- ===== PRICE AND REQUEST ===== -->
     <section class="section" id="price">
       <div class="container contact">
         <div class="contact__info">

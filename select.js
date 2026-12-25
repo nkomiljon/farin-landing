@@ -1,8 +1,8 @@
 /* ================== SELECT ==================
-   Har bir <select> ni UI kit uslubidagi ro'yxatga aylantiradi (uslublar: styles.css, ".select").
-   Asl <select> sahifada qoladi: qiymat, name, "input"/"change" hodisalari va form.reset() odatdagidek ishlaydi.
-   Skript yuklanmasa, oddiy <select> ko'rinadi.
-   Aylantirilmasin desangiz: <select data-native>. */
+   Turns every <select> into a UI kit style dropdown (styles: styles.css, ".select").
+   The original <select> stays on the page: value, name, "input"/"change" events and form.reset() work as usual.
+   If the script fails to load, the plain <select> is shown.
+   To opt out: <select data-native>. */
 (function () {
   const nativeValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
   let uid = 0;
@@ -28,7 +28,7 @@
     }
     if (select.required) btn.setAttribute("aria-required", "true");
 
-    // Xato va izoh: .field ichidagi <small> tugmaga bog'lanadi, .has-error esa aria-invalid ga aylanadi
+    // Errors and hints: each <small> in .field is linked to the button, and .has-error becomes aria-invalid
     const field = select.closest(".field");
     const notes = field ? [...field.querySelectorAll("small")] : [];
     notes.forEach((n, i) => (n.id = n.id || `${id}-note-${i}`));
@@ -48,7 +48,7 @@
     select.tabIndex = -1;
     select.setAttribute("aria-hidden", "true");
 
-    // Variantlar: <option> va <optgroup> dan
+    // Options: built from <option> and <optgroup>
     const items = [];
     const addOption = (option, parent) => {
       if (option.hidden) return;
@@ -97,7 +97,7 @@
       if (scroll) item.el.scrollIntoView({ block: "nearest" });
     }
 
-    // Keyingi tanlasa bo'ladigan variant
+    // Next selectable option
     function move(from, dir) {
       for (let i = from; i >= 0 && i < items.length; i += dir) if (!items[i].option.disabled) return setActive(i);
     }
@@ -106,12 +106,12 @@
 
     function open() {
       if (isOpen() || btn.disabled) return;
-      btn.focus({ preventScroll: true }); // Safari bosilganda tugmaga o'zi fokus bermaydi
+      btn.focus({ preventScroll: true }); // Safari does not focus a button on click
       document.addEventListener("pointerdown", onOutside);
       list.hidden = false;
       btn.setAttribute("aria-expanded", "true");
       root.classList.add("is-open");
-      // Pastda joy yetmasa — tepaga ochiladi
+      // Opens upwards when there is not enough room below
       const r = btn.getBoundingClientRect();
       const below = innerHeight - r.bottom;
       root.classList.toggle("is-up", below < list.offsetHeight + 16 && r.top > below);
@@ -140,7 +140,7 @@
 
     btn.addEventListener("click", () => (isOpen() ? close() : open()));
     btn.addEventListener("blur", close);
-    list.addEventListener("mousedown", (e) => e.preventDefault()); // fokus tugmada qoladi
+    list.addEventListener("mousedown", (e) => e.preventDefault()); // focus stays on the button
     const indexOf = (e) => items.findIndex(({ el }) => el === e.target.closest(".select__option"));
     list.addEventListener("click", (e) => choose(indexOf(e)));
     list.addEventListener("mousemove", (e) => {
@@ -148,10 +148,10 @@
       if (i >= 0 && i !== active && !items[i].option.disabled) setActive(i, false);
     });
 
-    // <select> ga fokus tushsa (autofill, form.reportValidity()), uni tugmaga o'tkazamiz
+    // If the <select> receives focus (autofill, form.reportValidity()), pass it on to the button
     select.addEventListener("focus", () => btn.focus());
 
-    // PageUp/PageDown: 10 ta variantga sakrash, chetda tanlasa bo'ladigan variantda to'xtaydi
+    // PageUp/PageDown: jump by 10 options, stopping at a selectable one at the edges
     function jump(step) {
       const i = Math.max(0, Math.min(items.length - 1, active + step));
       const dir = Math.sign(step);
@@ -160,7 +160,7 @@
       if (active === before) move(i, -dir);
     }
 
-    // Harf bo'yicha qidirish: "ал" — shunday boshlanadigani, "ааа" — "а" li variantlar bo'ylab aylanish
+    // Type-ahead: "al" finds the option starting with it, "aaa" cycles through the options starting with "a"
     function search(text) {
       const same = [...text].every((c) => c === text[0]);
       const query = same ? text[0] : text;
@@ -172,8 +172,8 @@
       }
     }
 
-    // Klaviatura (WAI-ARIA "select-only combobox"): strelkalar, Home/End, PageUp/PageDown,
-    // Enter/Space, Esc, Tab, Alt+strelka va harf bo'yicha qidirish
+    // Keyboard (WAI-ARIA "select-only combobox"): arrows, Home/End, PageUp/PageDown,
+    // Enter/Space, Esc, Tab, Alt+arrow and type-ahead
     let typed = "", timer = 0;
     btn.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey) return;
@@ -213,7 +213,7 @@
       if (actions[k]) { e.preventDefault(); e.stopPropagation(); actions[k](); }
     });
 
-    // Boshqa skript select.value = "..." deb yozsa ham ko'rinish yangilanadi
+    // Keeps the UI in sync when another script sets select.value = "..."
     Object.defineProperty(select, "value", {
       configurable: true,
       get() { return nativeValue.get.call(this); },

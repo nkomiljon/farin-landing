@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Компоненты берутся из того же файла стилей, что и сайт: UI kit всегда совпадает с сайтом -->
+  <!-- Components come from the same stylesheet as the site, so the UI kit always matches it -->
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <style>
-    /* Стили только для страницы UI kit (оформление витрины, не компоненты) */
+    /* Styles for the UI kit page only (showcase layout, not components) */
     body { background: var(--tint); --card: var(--farin-white); }
     .kit-top { position: sticky; top: 0; z-index: 60; background: var(--farin-black); color: #fff; }
     .kit-top__inner { display: flex; align-items: center; gap: 24px; min-height: 72px; flex-wrap: wrap; padding: 12px 0; }
@@ -44,27 +44,27 @@
     .kit-panel--dark .kit-code, .kit-panel--dark .kit-label code { background: rgba(255,255,255,.1); color: #fff; }
     .kit-item { display: flex; flex-direction: column; align-items: flex-start; }
 
-    /* Цвета */
+    /* Colours */
     .kit-color { border: 1px solid var(--line); background: #fff; }
     .kit-color__chip { height: 120px; padding: 14px; display: flex; align-items: flex-end; font-weight: 700; font-size: .875rem; }
     .kit-color__meta { padding: 12px 14px; font-size: .8rem; line-height: 1.5; }
     .kit-color__meta b { display: block; color: var(--ink); font-size: .9rem; }
     .kit-color__meta span { color: var(--muted); }
 
-    /* Логотип */
+    /* Logo */
     .kit-logo { display: grid; place-items: center; min-height: 160px; border: 1px solid var(--line); background: #fff; }
     .kit-logo--dark { background: var(--farin-black); border-color: var(--farin-black); }
     .kit-logo img { height: 56px; width: auto; }
     .kit-logo .kit-fav { height: 64px; }
 
-    /* Типографика */
+    /* Typography */
     .kit-type { display: grid; grid-template-columns: 180px 1fr; gap: 8px 24px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
     .kit-type:last-child { border-bottom: 0; }
     .kit-type__meta { font-size: var(--fs-xs); color: var(--muted); line-height: 1.5; }
     .kit-type__meta b { display: block; color: var(--ink); font-size: .85rem; }
     .kit-weights { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 1.6rem; color: var(--ink); }
 
-    /* Токены */
+    /* Tokens */
     .kit-token { display: flex; flex-direction: column; gap: 10px; }
     .kit-oval { --h: 80px; border: 0 solid transparent; height: 80px; border-image: url("images/ui/shapes/oval-long-lime.svg") 0 40 fill / 0 32px stretch; }
     .kit-oval--no { border-image: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 100' preserveAspectRatio='none'%3E%3Cpath fill='%23E6E6E6' d='M0 50C0 29 5 5 40 2.9C58 1.7 74 0 90 0S122 1.7 140 2.9C175 5 180 29 180 50S175 95 140 97.1C122 98.3 106 100 90 100S58 98.3 40 97.1C5 95 0 71 0 50Z'/%3E%3C/svg%3E") center / 100% 100%; }
@@ -105,7 +105,7 @@
       <p>Все компоненты сайта в одном месте. Страница подключает тот же <code class="kit-code">styles.css</code>, что и сайт, поэтому показывает компоненты ровно такими, какие они на сайте. Цвета, шрифты и логотип — по брендбуку Farin («Базовые константы»).</p>
     </div>
 
-    <!-- ===== ЛОГОТИП ===== -->
+    <!-- ===== LOGO ===== -->
     <section class="kit-section" id="logo">
       <div class="container">
         <h2>Логотип</h2>
@@ -118,7 +118,7 @@
       </div>
     </section>
 
-    <!-- ===== ШАПКА ===== -->
+    <!-- ===== HEADER ===== -->
     <section class="kit-section" id="header">
       <div class="container">
         <h2>Шапка</h2>
@@ -142,7 +142,7 @@
       </div>
     </section>
 
-    <!-- ===== ЦВЕТА ===== -->
+    <!-- ===== COLOURS ===== -->
     <section class="kit-section" id="colors">
       <div class="container">
         <h2>Цвета</h2>
@@ -171,7 +171,7 @@
       </div>
     </section>
 
-    <!-- ===== ТИПОГРАФИКА ===== -->
+    <!-- ===== TYPOGRAPHY ===== -->
     <section class="kit-section" id="type">
       <div class="container">
         <h2>Типографика</h2>
@@ -195,7 +195,7 @@
       </div>
     </section>
 
-    <!-- ===== ФИРМЕННАЯ ГРАФИКА ===== -->
+    <!-- ===== BRAND GRAPHICS ===== -->
     <section class="kit-section" id="tokens">
       <div class="container">
         <h2>Фирменная графика</h2>
@@ -237,7 +237,7 @@
       </div>
     </section>
 
-    <!-- ===== КНОПКИ ===== -->
+    <!-- ===== BUTTONS ===== -->
     <section class="kit-section" id="buttons">
       <div class="container">
         <h2>Кнопки</h2>
@@ -273,7 +273,7 @@
       </div>
     </section>
 
-    <!-- ===== ПЕРЕКЛЮЧАТЕЛИ ===== -->
+    <!-- ===== SWITCHES ===== -->
     <section class="kit-section" id="switch">
       <div class="container">
         <h2>Переключатели</h2>
@@ -293,7 +293,7 @@
       </div>
     </section>
 
-    <!-- ===== МЕТКИ ===== -->
+    <!-- ===== TAGS ===== -->
     <section class="kit-section" id="tags">
       <div class="container">
         <h2>Метки</h2>
@@ -316,7 +316,7 @@
       </div>
     </section>
 
-    <!-- ===== ФОРМЫ ===== -->
+    <!-- ===== FORMS ===== -->
     <section class="kit-section" id="forms">
       <div class="container">
         <h2>Формы</h2>
@@ -365,7 +365,7 @@
       </div>
     </section>
 
-    <!-- ===== КАРТОЧКИ ===== -->
+    <!-- ===== CARDS ===== -->
     <section class="kit-section" id="cards">
       <div class="container">
         <h2>Карточки</h2>
@@ -468,7 +468,7 @@
       </div>
     </section>
 
-    <!-- ===== ИНДИКАТОРЫ ===== -->
+    <!-- ===== INDICATORS ===== -->
     <section class="kit-section" id="indicators">
       <div class="container">
         <h2>Индикаторы</h2>
@@ -490,7 +490,7 @@
       </div>
     </section>
 
-    <!-- ===== ИКОНКИ ===== -->
+    <!-- ===== ICONS ===== -->
     <section class="kit-section" id="icons">
       <div class="container">
         <h2>Иконки</h2>
@@ -517,7 +517,7 @@
 
   <script src="select.js"></script>
   <script>
-    // Показываем фактические значения CSS-переменных (HEX и размеры читаются из styles.css)
+    // Show the actual values of the CSS variables (HEX and sizes are read from styles.css)
     const rootStyle = getComputedStyle(document.documentElement);
     document.querySelectorAll("[data-var]").forEach((el) => {
       const v = rootStyle.getPropertyValue(el.dataset.var).trim();

@@ -1,30 +1,30 @@
 /* ==========================================================================
    FARIN UI kit — tokens
-   Qiymatlar Farin brendbukidan (Figma) olingan.
+   Values come from the Farin brandbook (Figma).
    ========================================================================== */
 :root {
-  /* Asosiy palitra */
-  --farin-lime: #80f000;        /* faqat aksent: maketning 20% dan oshmasin */
+  /* Main palette */
+  --farin-lime: #80f000;        /* accent only: at most 20% of a layout */
   --farin-black: #141317;
   --farin-white: #ffffff;
 
-  /* Qo'shimcha palitra */
+  /* Extra palette */
   --farin-graphite: #252628;
-  --farin-steel: #44454c;       /* brendbukda "Steal" deb yozilgan */
+  --farin-steel: #44454c;       /* spelled "Steal" in the brandbook */
   --farin-silver: #8e8d95;
   --farin-light: #e6e6e6;
 
-  /* Xizmat rangi: brendbukdagi "mumkin emas" belgisi */
+  /* Utility colour: the brandbook's "not allowed" mark */
   --farin-error: #ff0000;
 
-  /* Shrift: TT Travels Text o'rnatilmagan bo'lsa, rasmiy muqobil — Montserrat */
+  /* Font: if TT Travels Text is not installed, the official fallback is Montserrat */
   --font: "TT Travels Text", "TT Travels", "Montserrat", Arial, sans-serif;
   --w-regular: 400;
   --w-medium: 500;
   --w-demi: 600;
   --w-bold: 700;
 
-  /* Shkala: Figmadagi o'lcham / qator balandligi */
+  /* Scale: size / line height in Figma */
   --t-display: clamp(2.75rem, 7vw, 8.4375rem);   /* 135 / 140 */
   --t-h1: clamp(2.375rem, 4.7vw, 5.625rem);      /*  90 /  95 */
   --t-h2: clamp(1.875rem, 2.7vw, 3.125rem);      /*  50 /  55 */
@@ -33,17 +33,17 @@
   --t-body: 1.125rem;                            /*  18 /  23 */
   --t-caption: 1rem;                             /*  16       */
 
-  /* Masofalar */
+  /* Spacing */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px;
 
-  /* Element balandliklari */
+  /* Element heights */
   --h-s: 40px; --h-m: 52px; --h-l: 64px;
 
-  /* Trapetsiya qiyaligi: tan(25deg) */
+  /* Trapezoid slope: tan(25deg) */
   --slope: .4663;
 
-  /* Kontekst (yorug' fon) */
+  /* Context (light background) */
   --bg: var(--farin-white);
   --fg: var(--farin-black);
   --fg-muted: #5f5e66;
@@ -53,7 +53,7 @@
   --focus: var(--farin-black);
 }
 
-/* Fonlar: har biri matn, chiziq va pattern rangini o'zi belgilaydi */
+/* Backgrounds: each one sets its own text, line and pattern colours */
 .on-white, .on-light, .on-silver, .on-lime {
   --fg: var(--farin-black); --fg-muted: #5f5e66; --focus: var(--farin-black); --logo-mark: var(--farin-lime);
 }

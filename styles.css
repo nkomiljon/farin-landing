@@ -1,43 +1,43 @@
 /* =====================================================================
-   FARIN — DIZAYN TIZIMI (Farin brendbuki asosida)
-   1. Tokenlar        — ranglar, tipografiya, bo'shliqlar, shakllar
-   2. Asos            — reset va bazaviy elementlar
+   FARIN — DESIGN SYSTEM (based on the Farin brandbook)
+   1. Tokens          — colours, typography, spacing, shapes
+   2. Base            — reset and basic elements
    3. Layout          — container, section, grid
-   4. Komponentlar    — oval, btn, icon-btn, switch, tag, card, forma, meter
-   5. Bo'limlar       — header, hero, stats, ... footer
-   6. Moslashuvchanlik
+   4. Components      — oval, btn, icon-btn, switch, tag, card, form, meter
+   5. Sections        — header, hero, stats, ... footer
+   6. Responsive
 
-   Brendbuk qoidalari:
-   - Oval faqat gorizontal cho'ziladi: chetlari o'zgarmaydi (border-image).
-   - Trapetsiya qiyaligi doim 25° (--slope).
-   - Lime — aksent, maketning 20% idan oshmaydi. Oq fonda lime matn yozilmaydi.
-   - Panellar to'g'ri burchakli va tekis: soya va gradient yo'q.
+   Brandbook rules:
+   - The oval stretches horizontally only: its ends never change (border-image).
+   - The trapezoid slope is always 25° (--slope).
+   - Lime is an accent, at most 20% of a layout. No lime text on white.
+   - Panels are flat with square corners: no shadows, no gradients.
    ===================================================================== */
 
-/* ============ 1. Tokenlar ============ */
+/* ============ 1. Tokens ============ */
 :root {
-  /* Firma ranglari — brendbuk, 28–30-slaydlar */
+  /* Brand colours — brandbook, slides 28–30 */
   --farin-lime: #80F000;
   --farin-black: #141317;
   --farin-graphite: #252628;
-  --farin-steal: #44454C;     /* brendbukda STEAL/SILVER nomlari 28- va 30-slaydda almashgan */
+  --farin-steal: #44454C;     /* the brandbook swaps the STEAL/SILVER names between slides 28 and 30 */
   --farin-silver: #8E8D95;
   --farin-light-gray: #E6E6E6;
   --farin-white: #FFFFFF;
 
-  /* Rollar bo'yicha (komponentlar shu nomlarni ishlatadi) */
+  /* By role (components use these names) */
   --accent: var(--farin-lime);
-  --ink: var(--farin-black);          /* sarlavhalar */
-  --text: var(--farin-steal);         /* asosiy matn */
-  --muted: #55545C;                   /* ikkinchi darajali matn (oq va light gray fonda AA) */
-  --line: #C9C9CD;                    /* ajratuvchi chiziqlar */
+  --ink: var(--farin-black);          /* headings */
+  --text: var(--farin-steal);         /* body text */
+  --muted: #55545C;                   /* secondary text (AA on white and light gray) */
+  --line: #C9C9CD;                    /* dividers */
   --bg: var(--farin-white);
-  --tint: var(--farin-light-gray);    /* kulrang bo'lim foni */
-  --card: var(--farin-light-gray);    /* kartochka foni: oq bo'limda kulrang, kulrang bo'limda oq */
-  --on-dark: #C4C3CA;                 /* to'q fondagi matn */
-  --danger: #C40000;                  /* xato matni; xato konturi — #FF0000 */
+  --tint: var(--farin-light-gray);    /* gray section background */
+  --card: var(--farin-light-gray);    /* card background: gray in a white section, white in a gray one */
+  --on-dark: #C4C3CA;                 /* text on a dark background */
+  --danger: #C40000;                  /* error text; the error outline is #FF0000 */
 
-  /* Tipografiya: TT Travels Text o'rnatilgan bo'lsa — o'sha, bo'lmasa rasmiy muqobil Montserrat */
+  /* Typography: TT Travels Text if installed, otherwise the official fallback, Montserrat */
   --font: "TT Travels Text", "TT Travels", "Montserrat", Arial, sans-serif;
   --fs-xs: .875rem;
   --fs-sm: 1rem;
@@ -47,19 +47,19 @@
   --fs-h2: clamp(1.875rem, 3.5vw, 3.125rem);     /* 50 / 55 */
   --fs-display: clamp(2.25rem, 4.1vw, 4rem);
 
-  /* Bo'shliqlar */
+  /* Spacing */
   --gap: 20px;
   --card-pad: 28px;
   --section-y: clamp(64px, 8vw, 112px);
 
-  /* Shakllar */
-  --slope: .4663;             /* tan(25°) — trapetsiya */
+  /* Shapes */
+  --slope: .4663;             /* tan(25°) — trapezoid */
 
-  /* Element balandliklari */
+  /* Element heights */
   --h-s: 42px;
   --h-m: 54px;
 
-  /* Animatsiya */
+  /* Animation */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --t-fast: .2s;
   --t: .3s;
@@ -67,7 +67,7 @@
   --header-h: 88px;
 }
 
-/* ============ 2. Asos ============ */
+/* ============ 2. Base ============ */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 body {
@@ -104,10 +104,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
-/* ============ 4. Komponentlar ============ */
+/* ============ 4. Components ============ */
 
-/* --- Oval (asos) ---
-   --h — balandlik, --oval — shakl. Yon chetlari cho'zilmaydi, faqat o'rtasi. */
+/* --- Oval (base) ---
+   --h is the height, --oval is the shape. Only the middle stretches, never the ends. */
 .btn, .tag, .chip, .switch__btn, .seg label, .meter, .meter::after,
 .hero__dot::before, .hero__dot span, .carousel__progress, .carousel__progress span,
 input[type="text"], input[type="tel"], input[type="number"], select, .select__btn {
@@ -116,7 +116,7 @@ input[type="text"], input[type="tel"], input[type="number"], select, .select__bt
   border-image: var(--oval) 0 40 fill / 0 var(--cap) stretch;
 }
 
-/* --- Tugma --- */
+/* --- Button --- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 28px;
   font-size: 1rem; font-weight: 700; line-height: 1; color: var(--ink); white-space: nowrap; cursor: pointer;
@@ -131,7 +131,7 @@ input[type="text"], input[type="tel"], input[type="number"], select, .select__bt
 .hero .btn--ghost { --oval: url("images/ui/shapes/oval-long-line-white.svg"); color: #fff; }
 .hero .btn--ghost:hover { --oval: url("images/ui/shapes/oval-long-white.svg"); color: var(--ink); }
 
-/* --- Ikonkali tugma (qisqa oval, 1.35 : 1) --- */
+/* --- Icon button (short oval, 1.35 : 1) --- */
 .icon-btn {
   width: 65px; height: 48px; flex: none; display: grid; place-items: center; padding: 0; border: 0; cursor: pointer;
   color: var(--ink); background: url("images/ui/shapes/oval-short-lime.svg") center / 100% 100% no-repeat;
@@ -144,7 +144,7 @@ input[type="text"], input[type="tel"], input[type="number"], select, .select__bt
 .icon-btn--glass { background-image: url("images/ui/shapes/oval-short-line-white.svg"); color: #fff; }
 .icon-btn--glass:hover:not(:disabled):not(.is-disabled) { background-image: url("images/ui/shapes/oval-short-lime.svg"); color: var(--ink); filter: none; }
 
-/* --- Switch (tablar, segment tanlash): alohida ovallar, faoli — lime --- */
+/* --- Switch (tabs, segmented choice): separate ovals, the active one is lime --- */
 .switch, .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .switch--center { margin-bottom: 32px; }
 .switch__btn, .seg label {
@@ -157,7 +157,7 @@ input[type="text"], input[type="tel"], input[type="number"], select, .select__bt
 .switch .switch__btn.is-active, .seg input:checked + label { --oval: url("images/ui/shapes/oval-long-lime.svg"); filter: none; }
 .card .seg input:checked + label { --oval: url("images/ui/shapes/oval-long-lime.svg"); }
 
-/* --- Teg --- */
+/* --- Tag --- */
 .tag {
   --h: 30px; display: inline-flex; align-items: center; align-self: flex-start; padding: 0 13px;
   font-size: var(--fs-xs); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--ink);
@@ -165,40 +165,40 @@ input[type="text"], input[type="tel"], input[type="number"], select, .select__bt
 .tag--dark { --oval: url("images/ui/shapes/oval-long-black.svg"); color: var(--accent); }
 .tag--muted { --oval: url("images/ui/shapes/oval-long-steel.svg"); color: #fff; }
 
-/* --- Chip (to'q fonda, ichki lime nur) --- */
+/* --- Chip (on dark, inner lime glow) --- */
 .chip {
   --h: 42px; --oval: url("images/ui/shapes/oval-long-glow-lime.svg");
   display: inline-flex; align-items: center; padding: 0 18px; font-size: .9375rem; font-weight: 700; line-height: 1; color: var(--accent);
 }
 
-/* --- Eyebrow (bo'lim ustidagi kichik sarlavha) --- */
+/* --- Eyebrow (small title above a section) --- */
 .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 1rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .eyebrow::before { content: ""; flex: none; width: 22px; height: 16px; background: url("images/ui/shapes/oval-short-lime.svg") center / 100% 100% no-repeat; }
 .section--dark .eyebrow, .hero .eyebrow { color: #fff; }
 
-/* --- Ajratilgan so'z --- */
+/* --- Highlighted word --- */
 .hl { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .12em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
 .hero .hl { color: var(--accent); text-decoration: none; }
 
-/* --- Kartochka (barcha kartochkalar uchun yagona asos) --- */
+/* --- Card (one base for all cards) --- */
 .card, .adv, .product, .system, .news-card, .review, .fact, .compare__col { background: var(--card); }
 .card, .adv, .review, .fact { padding: var(--card-pad); }
 
-/* --- Ikonka ovali --- */
+/* --- Icon oval --- */
 .adv__icon, .contact__list svg { flex: none; color: var(--ink); background: url("images/ui/shapes/oval-short-lime.svg") center / 100% 100% no-repeat; }
 .adv__icon { width: 86px; height: 64px; display: grid; place-items: center; }
 .adv__icon svg { width: 80px; height: 64px; }
 .adv__icon svg, .contact__list svg { fill: none; stroke: currentColor; stroke-width: 1; }
 .contact__list svg { width: 65px; height: 48px; }
 
-/* --- Havola --- */
+/* --- Link --- */
 .link {
   font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent);
   text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-skip-ink: none;
 }
 .link:hover { text-decoration-color: var(--ink); }
 
-/* --- Belgilangan ro'yxat --- */
+/* --- Check list --- */
 .checks { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; }
 .checks li { position: relative; padding-left: 36px; font-size: var(--fs-sm); }
 .checks li::before {
@@ -207,7 +207,7 @@ input[type="text"], input[type="tel"], input[type="number"], select, .select__bt
 }
 .checks--light li { font-size: var(--fs-base); }
 
-/* --- Forma elementlari --- */
+/* --- Form elements --- */
 .field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
 .field > label { font-weight: 700; font-size: 1rem; line-height: 1.25; color: var(--ink); }
 .field > label .muted { font-weight: 500; }
@@ -223,7 +223,7 @@ input[type="text"]:focus, input[type="tel"]:focus, input[type="number"]:focus, s
 select { padding-right: 58px; text-overflow: ellipsis; cursor: pointer; }
 select option { color: var(--ink); background: #fff; }
 .field:has(> select) > select, .field:has(> select)::after { grid-area: 2 / 1; }
-/* Strelka ovalning ustida turishi uchun .field ga chiziladi (border-image fonni yopadi) */
+/* The arrow is drawn on .field so it sits above the oval (border-image covers the background) */
 .field:has(> select)::after {
   content: ""; justify-self: end; align-self: center; width: 35px; height: 28px; margin-right: 16px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 20' fill='none' stroke='%23141317' stroke-width='1.2'%3E%3Cpath d='M8 8l4.5 4.4L17 8'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -231,7 +231,7 @@ select option { color: var(--ink); background: #fff; }
 textarea { width: 100%; padding: 16px 22px; border: 1.5px solid var(--farin-steal); border-radius: 0; background: #fff; font-weight: 500; color: var(--ink); outline: 0; resize: vertical; }
 textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 
-/* --- Select (select.js oddiy <select> ni shu ko'rinishga aylantiradi) --- */
+/* --- Select (select.js turns a plain <select> into this) --- */
 .select { position: relative; min-width: 0; }
 .select > select { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .select__btn { display: flex; align-items: center; gap: 8px; padding-right: 14px; text-align: left; cursor: pointer; }
@@ -254,7 +254,7 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
   position: relative; display: flex; align-items: center; min-height: 44px; padding: 8px 60px 8px 20px;
   font-size: 1rem; font-weight: 500; line-height: 1.25; cursor: pointer;
 }
-/* Chapdagi qora chiziq: faol variant faqat och kulrang fon bilan emas, aniq kontrast bilan ajraladi */
+/* Black bar on the left: marks the active option with clear contrast, not just a light gray background */
 .select__option.is-active { background: var(--farin-light-gray); box-shadow: inset 5px 0 0 var(--ink); }
 .select__option[aria-selected="true"] { font-weight: 700; }
 .select__option[aria-selected="true"]::after {
@@ -276,11 +276,11 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
 .check input:checked { background-image: url("images/ui/shapes/check-black.svg"), url("images/ui/shapes/oval-short-lime.svg"); }
 .error { color: var(--danger); font-size: var(--fs-xs); font-weight: 600; display: none; }
 .field.has-error :is(input, select, .select__btn) { --oval: url("images/ui/shapes/oval-long-field-error.svg"); }
-/* Xato holatida ham fokus ko'rinib tursin */
+/* Keep focus visible in the error state too */
 .field.has-error :is(input, select, .select__btn):focus-visible, .field.has-error .is-open > .select__btn { outline: 3px solid var(--ink); outline-offset: 3px; }
 .field.has-error .error { display: block; }
 
-/* Windows yuqori kontrast rejimi: fon va oval rasmlar o'rniga tizim ranglari */
+/* Windows high contrast mode: system colours instead of backgrounds and oval images */
 @media (forced-colors: active) {
   .select__btn { border-image: none; border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
   .select__btn:disabled { border-color: GrayText; color: GrayText; }
@@ -292,13 +292,13 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
   .select__option[aria-selected="true"]::after { content: "✓"; background: none; text-align: center; }
 }
 
-/* --- Shkala --- */
+/* --- Meter --- */
 .meter { --h: 16px; --oval: url("images/ui/shapes/oval-long-light.svg"); position: relative; display: block; }
 .meter::after { --h: 16px; content: ""; position: absolute; left: 0; top: 0; width: 0; transition: width 1.1s var(--ease); }
 .meter--alu::after { --oval: url("images/ui/shapes/oval-long-steel.svg"); }
 .is-visible .meter::after { width: var(--v); }
 
-/* ============ 5. Bo'limlar ============ */
+/* ============ 5. Sections ============ */
 
 /* --- Header --- */
 .header {
@@ -320,7 +320,7 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* --- Hero: chapda matn, o'ngda trapetsiya ichidagi foto (brendbukdagi banner, 2-variant) --- */
+/* --- Hero: text on the left, photo in a trapezoid on the right (brandbook banner, option 2) --- */
 .hero {
   position: relative; overflow: hidden; color: #fff; background: var(--farin-black);
   min-height: min(820px, 100svh - var(--header-h)); display: flex; align-items: center; padding: 64px 0;
@@ -358,7 +358,7 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
 .hero__counter { font-weight: 700; color: var(--on-dark); font-size: 1rem; font-variant-numeric: tabular-nums; }
 .hero__counter b { color: #fff; }
 
-/* --- Statistika --- */
+/* --- Stats --- */
 .stats { background: var(--farin-graphite); }
 .stats__card { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--farin-graphite); color: var(--on-dark); }
 .stats__item { padding: 40px 24px; border-left: 1px solid var(--farin-steal); }
@@ -371,11 +371,11 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
 .stats__item strong em.unit { font-size: .4em; margin-left: 6px; }
 .stats__item > span { display: block; margin-top: 12px; font-weight: 500; }
 
-/* --- Afzalliklar --- */
+/* --- Advantages --- */
 .adv__icon { margin-bottom: 56px; }
 .adv p { font-size: var(--fs-sm); margin: 0; }
 
-/* --- Mahsulotlar --- */
+/* --- Products --- */
 .product, .news-card, .system { display: flex; flex-direction: column; overflow: hidden; }
 .product.is-hidden { display: none; }
 .product__img, .news-card__img { overflow: hidden; background: var(--farin-silver); }
@@ -392,7 +392,7 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
 }
 .price { font-weight: 700; color: var(--ink); font-size: 1rem; }
 
-/* --- Ishlar (portfolio) --- */
+/* --- Works (portfolio) --- */
 .works { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .work { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--card); }
 .work.is-hidden { display: none; }
@@ -403,7 +403,7 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
 .work__body h3 { margin-bottom: 8px; }
 .work__body p { margin: 0; font-size: var(--fs-sm); }
 .work__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-/* Tugma butun kartochkani qoplaydi */
+/* The button covers the whole card */
 .work__open { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; outline: 0; }
 .work__open::after { content: ""; position: absolute; inset: 0; }
 .work:hover .work__open { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
@@ -430,7 +430,7 @@ textarea:focus { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--i
 .work-dialog__info .btn { margin-top: auto; flex: none; }
 body.dialog-open { overflow: hidden; }
 
-/* --- Karusel --- */
+/* --- Carousel --- */
 .carousel__bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
 .carousel__nav { display: flex; gap: 8px; }
 .carousel__track {
@@ -445,11 +445,11 @@ body.dialog-open { overflow: hidden; }
 .carousel__progress span { --h: 12px; --oval: url("images/ui/shapes/oval-long-black.svg"); position: absolute; left: 0; top: 0; width: 30%; transition: transform .15s linear, width var(--t); }
 .carousel.is-static .carousel__nav, .carousel.is-static .carousel__progress { visibility: hidden; }
 
-/* --- Profil tizimlari --- */
+/* --- Profile systems --- */
 .system__media { aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border-bottom: 1px solid var(--line); }
 .system__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .system:hover .system__media img { transform: scale(1.04); }
-/* Rasm bo'lmaganda: kamera soni bo'yicha profil sxemasi */
+/* When there is no image: a profile diagram based on the number of chambers */
 .system__media--schema { display: grid; place-items: center; background: var(--farin-light-gray); }
 .schema { width: 72%; display: grid; gap: 14px; justify-items: center; }
 .schema__profile { width: 100%; height: 64px; display: flex; gap: 4px; padding: 4px; background: var(--farin-silver); }
@@ -460,7 +460,7 @@ body.dialog-open { overflow: hidden; }
 .system__type { font-size: var(--fs-sm); font-weight: 600; color: var(--muted); }
 .system__name { font-size: 2.5rem; line-height: 1; margin-bottom: 8px; }
 .system__kind { font-size: var(--fs-sm); font-weight: 500; margin-bottom: 20px; }
-/* Asosiy uchta ko'rsatkich */
+/* Three key figures */
 .system__key {
   list-style: none; margin: 0 0 10px; padding: 18px 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px;
   border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
@@ -475,7 +475,7 @@ body.dialog-open { overflow: hidden; }
 .system .link, .news-card__body .link { margin-top: auto; align-self: flex-start; }
 .compare__note b { color: var(--ink); }
 
-/* Rang namunalari (data/colors.json) */
+/* Colour swatches (data/colors.json) */
 .swatches { margin: 2px 0 22px; }
 .swatches__label { display: block; margin-bottom: 12px; font-size: var(--fs-sm); font-weight: 700; color: var(--ink); }
 .swatches__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
@@ -492,11 +492,11 @@ body.dialog-open { overflow: hidden; }
 .swatches__name { display: block; min-height: 2.6em; margin-top: 12px; font-size: .9375rem; line-height: 1.3; font-weight: 500; color: var(--ink); }
 .sys-note { margin: 36px 0 0; font-weight: 600; color: var(--ink); }
 
-/* --- Kompaniya haqida --- */
+/* --- About --- */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .about__text p { font-size: 1.125rem; }
 .about__side { display: grid; gap: var(--gap); }
-/* Trapetsiya: nisbat 16:10 o'zgarmas, shuning uchun 24% balandlik = 32.2% kenglik — aynan 25° */
+/* Trapezoid: the ratio is fixed at 16:10, so 24% of the height = 32.2% of the width, exactly 25° */
 .about__photo {
   width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 60%;
   clip-path: polygon(0 24%, 32.2% 0, 100% 0, 100% 100%, 32.2% 100%, 0 76%);
@@ -509,7 +509,7 @@ body.dialog-open { overflow: hidden; }
 .fact--accent strong { color: var(--accent); }
 .fact--accent span { color: var(--on-dark); }
 
-/* --- Taqqoslash --- */
+/* --- Comparison --- */
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .compare__head { padding: 26px var(--card-pad); }
 .compare__head h3 { font-size: 1.875rem; margin-bottom: 6px; }
@@ -522,7 +522,7 @@ body.dialog-open { overflow: hidden; }
 .compare li span { font-weight: 600; color: var(--ink); }
 .compare__note { margin: 0; padding: 18px var(--card-pad) 28px; }
 
-/* --- Kalkulyator --- */
+/* --- Calculator --- */
 .calc { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
 .calc__intro p, .contact__info p { font-size: var(--fs-lg); line-height: 1.3; }
 .calc__form { display: grid; gap: 20px; }
@@ -534,7 +534,7 @@ body.dialog-open { overflow: hidden; }
 .calc__result small, .calc__result .muted { display: block; font-size: .9375rem; color: var(--on-dark); }
 .calc__result output { display: block; margin: 4px 0; font-size: 1.875rem; font-weight: 700; line-height: 1.15; }
 
-/* --- Ish tartibi (to'q bo'lim) --- */
+/* --- Process (dark section) --- */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .step { padding: var(--card-pad); background: var(--farin-graphite); color: var(--on-dark); }
 .step h3 { color: #fff; }
@@ -544,7 +544,7 @@ body.dialog-open { overflow: hidden; }
   background: url("images/ui/shapes/oval-short-lime.svg") center / 100% 100% no-repeat;
 }
 
-/* --- Sharhlar --- */
+/* --- Reviews --- */
 .review { margin: 0; display: flex; flex-direction: column; }
 .stars { color: var(--ink); letter-spacing: 3px; margin-bottom: 16px; }
 .review blockquote { margin: 0 0 28px; font-weight: 500; font-size: 1.125rem; color: var(--ink); }
@@ -552,13 +552,13 @@ body.dialog-open { overflow: hidden; }
 .review figcaption b { color: var(--ink); }
 .review figcaption span { font-size: var(--fs-sm); }
 
-/* --- Yangiliklar --- */
+/* --- News --- */
 .news-card__img--promo { display: grid; place-items: center; background: var(--farin-black) url("images/ui/patterns/sound-steel.svg") center / cover no-repeat; }
 .news-card__img--promo span { font-size: 4.5rem; font-weight: 700; line-height: 1; color: var(--accent); }
 .news-card__meta { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .news-card__meta time { font-size: .9375rem; color: var(--muted); }
 
-/* --- Savol-javob --- */
+/* --- FAQ --- */
 .faq { border-bottom: 1px solid var(--line); }
 .faq details { border-top: 1px solid var(--line); }
 .faq summary {
@@ -579,7 +579,7 @@ body.dialog-open { overflow: hidden; }
 }
 .faq details p { padding-bottom: 26px; margin: 0; max-width: 70ch; }
 
-/* --- Aloqa --- */
+/* --- Contact --- */
 .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
 .contact__list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 14px; }
 .contact__list li { display: flex; align-items: center; gap: 16px; font-weight: 600; color: var(--ink); }
@@ -596,7 +596,7 @@ body.dialog-open { overflow: hidden; }
   background: url("images/ui/shapes/check-black.svg") center / 100% 100% no-repeat, url("images/ui/shapes/oval-short-lime.svg") center / 100% 100% no-repeat;
 }
 
-/* --- Tizim sahifasi (systems/*.html) --- */
+/* --- System page (systems/*.html) --- */
 .system__name a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .crumbs { list-style: none; margin: 0 0 40px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 1rem; font-weight: 500; color: var(--ink); }
 .crumbs li + li::before { content: "—"; margin-right: 12px; color: var(--muted); }
@@ -610,7 +610,7 @@ body.dialog-open { overflow: hidden; }
 .sys-hero .system__key strong { font-size: 2.5rem; }
 .sys-hero .system__key span { font-size: 1rem; }
 .sys-hero__cta { display: flex; flex-wrap: wrap; gap: 10px; }
-/* Trapetsiya: 4:3 nisbatda 24% balandlik = 38.6% kenglik — aynan 25° */
+/* Trapezoid: at 4:3, 24% of the height = 38.6% of the width, exactly 25° */
 .sys-hero__media { aspect-ratio: 4 / 3; background: #fff; clip-path: polygon(0 24%, 38.6% 0, 100% 0, 100% 100%, 38.6% 100%, 0 76%); }
 .sys-hero__media img { width: 100%; height: 100%; object-fit: contain; padding: 4% 2% 4% 12%; }
 
@@ -655,18 +655,18 @@ body.dialog-open { overflow: hidden; }
 .footer p { margin: 0; }
 .footer__copy { font-size: .9375rem; }
 
-/* --- Qo'ng'iroq tugmasi (mobil) --- */
+/* --- Call button (mobile) --- */
 .fab {
   position: fixed; right: 16px; bottom: 16px; z-index: 40; display: none; place-items: center; width: 76px; height: 56px;
   color: var(--ink); background: url("images/ui/shapes/oval-short-lime.svg") center / 100% 100% no-repeat;
 }
 .fab svg { width: 65px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1; }
 
-/* --- Paydo bo'lish animatsiyasi --- */
+/* --- Reveal animation --- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* ============ 6. Moslashuvchanlik ============ */
+/* ============ 6. Responsive ============ */
 @media (max-width: 1320px) {
   .header__inner { gap: 20px; }
   .nav { gap: 18px; }
@@ -685,7 +685,7 @@ body.dialog-open { overflow: hidden; }
   .grid--4, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Keng ekranda birinchi va har to'rtinchi ish ikki ustunli: keng + tor, tor + keng */
+/* On wide screens works alternate between two columns and one: wide + narrow, narrow + wide */
 @media (min-width: 961px) {
   .works.is-all .work:is(:nth-child(4n+1), :nth-child(4n)) { grid-column: span 2; }
   .works.is-all .work:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -693,7 +693,7 @@ body.dialog-open { overflow: hidden; }
 
 @media (max-width: 960px) {
   :root { --header-h: 72px; }
-  /* Mobil menyu */
+  /* Mobile menu */
   .nav {
     position: fixed; top: var(--header-h); left: 0; right: 0; height: calc(100dvh - var(--header-h));
     margin: 0; flex-direction: column; gap: 0; overflow-y: auto; overscroll-behavior: contain;
@@ -715,7 +715,7 @@ body.dialog-open { overflow: hidden; }
   .header__actions { margin-left: auto; }
   .header .header__cta { display: inline-flex; }
 
-  /* Hero: foto tepada, matn pastda */
+  /* Hero: photo on top, text below */
   .hero { display: block; min-height: 0; padding: 0 0 56px; }
   .hero__bg { position: relative; width: calc(100% - 24px); height: clamp(230px, 52vw, 420px); margin: 0 0 36px 24px; }
   .hero__content { max-width: none; }
@@ -758,14 +758,14 @@ body.dialog-open { overflow: hidden; }
   .stats__item { padding: 22px 16px; }
   .stats__item > span { font-size: .9375rem; margin-top: 8px; }
 
-  /* Afzalliklar: ixcham qator */
+  /* Advantages: compact row */
   .grid--4, .steps { grid-template-columns: minmax(0, 1fr); }
   .adv { display: grid; grid-template-columns: 65px 1fr; column-gap: 16px; }
   .adv__icon { width: 65px; height: 48px; margin: 0; grid-row: span 2; }
   .adv__icon svg { width: 60px; height: 48px; }
   .adv h3 { font-size: 1.125rem; margin-bottom: 4px; }
 
-  /* Kartochka ro'yxatlari: gorizontal slayder */
+  /* Card lists: horizontal slider */
   .grid--3 { grid-template-columns: minmax(0, 1fr); }
   .grid.slider, .carousel__track {
     grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%;

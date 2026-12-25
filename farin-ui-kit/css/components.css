@@ -1,7 +1,7 @@
 /* ==========================================================================
-   FARIN UI kit — komponentlar (prefiks: f-)
-   Oval 9-bo'lakli border-image bilan chiziladi: chetlari o'zgarmaydi, faqat
-   o'rtasi gorizontal cho'ziladi — brendbukdagi oval qoidasi.
+   FARIN UI kit — components (prefix: f-)
+   The oval is drawn with a 9-slice border-image: its ends never change, only
+   the middle stretches horizontally, as the brandbook requires.
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font: var(--w-regular) var(--t-body)/1.35 var(--font); color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
@@ -9,7 +9,7 @@ img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 14px; }
 
-/* --- Tipografika -------------------------------------------------------- */
+/* --- Typography -------------------------------------------------------- */
 .f-display { font-size: var(--t-display); line-height: 1.04; font-weight: var(--w-bold); margin: 0; }
 .f-h1 { font-size: var(--t-h1); line-height: 1.06; font-weight: var(--w-bold); margin: 0; }
 .f-h2 { font-size: var(--t-h2); line-height: 1.1; font-weight: var(--w-demi); margin: 0; }
@@ -25,7 +25,7 @@ a { color: inherit; }
 .f-mark { display: block; width: 40px; aspect-ratio: 332.3 / 403; height: auto; }
 .f-logo--mono { --logo-mark: currentColor; }
 
-/* --- Oval (asos) -------------------------------------------------------- */
+/* --- Oval (base) -------------------------------------------------------- */
 .f-oval, .f-btn, .f-badge, .f-input, .f-select, .f-seg label, .f-progress, .f-progress > i {
   --h: var(--h-m); --cap: calc(var(--h) * .4); --oval: url("../assets/shapes/oval-long-lime.svg");
   height: var(--h); border: 0 solid transparent;
@@ -35,7 +35,7 @@ a { color: inherit; }
 .f-oval--white { --oval: url("../assets/shapes/oval-long-white.svg"); }
 .f-oval--black { --oval: url("../assets/shapes/oval-long-black.svg"); }
 
-/* --- Tugma -------------------------------------------------------------- */
+/* --- Button -------------------------------------------------------------- */
 .f-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   padding: 0 calc(var(--h) * .5); background: none; color: var(--farin-black);
@@ -56,7 +56,7 @@ a { color: inherit; }
 .f-btn:disabled { --oval: url("../assets/shapes/oval-long-light.svg"); color: #6b6a72; cursor: not-allowed; filter: none; transform: none; }
 .f-btn.is-focus { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 14px; }
 
-/* --- Ikonka ------------------------------------------------------------- */
+/* --- Icon ------------------------------------------------------------- */
 .f-icon { width: 50px; height: 40px; }
 .f-ico {
   --h: 80px; display: inline-grid; place-items: center; flex: none;
@@ -71,15 +71,15 @@ a { color: inherit; }
 .f-ico--black { background-image: url("../assets/shapes/oval-short-black.svg"); color: var(--farin-lime); }
 .f-ico--line  { background-image: url("../assets/shapes/oval-short-line-black.svg"); }
 button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
-/* Ikonkalar orasi — balandlikning 1/5 qismi */
+/* Gap between icons: 1/5 of their height */
 .f-ico-row { --h: 80px; display: flex; flex-wrap: wrap; gap: calc(var(--h) / 5); align-items: center; }
-/* Matnli ikonka */
+/* Icon with text */
 .f-ico-text { --h: 80px; display: inline-flex; align-items: center; padding: 0 calc(var(--h) * .32); font: var(--w-bold) calc(var(--h) * .235)/1.12 var(--font); color: var(--farin-black); }
 .f-ico-text--glow { --oval: url("../assets/shapes/oval-long-glow-lime.svg"); color: var(--farin-lime); }
 .f-ico-text--glow-black { --oval: url("../assets/shapes/oval-long-glow-black.svg"); }
 .f-ico-text--white { --oval: url("../assets/shapes/oval-long-white.svg"); }
 
-/* --- Belgi / teg -------------------------------------------------------- */
+/* --- Badge / tag -------------------------------------------------------- */
 .f-badge { --h: 32px; display: inline-flex; align-items: center; justify-content: center; min-width: 46px; padding: 0 14px; font: var(--w-bold) .875rem/1 var(--font); color: var(--farin-black); white-space: nowrap; }
 .f-badge--num { --h: 40px; min-width: 56px; font-size: 1rem; }
 .f-badge--white { --oval: url("../assets/shapes/oval-long-white.svg"); }
@@ -88,7 +88,7 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .f-badge--glow { --oval: url("../assets/shapes/oval-long-glow-lime.svg"); color: var(--farin-lime); }
 .f-badge--line { --oval: url("../assets/shapes/oval-long-line-black.svg"); }
 
-/* --- Forma -------------------------------------------------------------- */
+/* --- Form -------------------------------------------------------------- */
 .f-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
 .f-label { font: var(--w-bold) 1rem/1.25 var(--font); }
 .f-hint { font-size: .9375rem; line-height: 1.3; color: var(--fg-muted); }
@@ -107,7 +107,7 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .is-error .f-hint { color: #c40000; font-weight: var(--w-demi); }
 .f-textarea { width: 100%; min-height: 128px; padding: 16px 24px; border: 1.5px solid var(--farin-silver); border-radius: 0; background: transparent; color: var(--fg); font: var(--w-medium) 1.0625rem/1.35 var(--font); resize: vertical; }
 .f-textarea:hover, .f-textarea:focus { border-color: var(--fg); }
-/* To'q fonda */
+/* On dark */
 :is(.on-black, .on-graphite, .on-steel) :is(.f-input, .f-select):hover { --oval: url("../assets/shapes/oval-long-line-white.svg"); }
 :is(.on-black, .on-graphite, .on-steel) :is(.f-input, .f-select):focus { --oval: url("../assets/shapes/oval-long-glow-lime.svg"); }
 
@@ -124,7 +124,7 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .f-range::-webkit-slider-thumb { appearance: none; width: 43px; height: 32px; background: url("../assets/shapes/oval-short-lime.svg") center / 100% 100% no-repeat; }
 .f-range::-moz-range-thumb { border: 0; border-radius: 0; width: 43px; height: 32px; background: url("../assets/shapes/oval-short-lime.svg") center / 100% 100% no-repeat; }
 
-/* --- Segment (radio asosida) -------------------------------------------- */
+/* --- Segment (based on radio inputs) -------------------------------------------- */
 .f-seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
 .f-seg input { position: absolute; opacity: 0; pointer-events: none; }
 .f-seg label { --h: 44px; --oval: url("../assets/shapes/oval-long-light.svg"); display: inline-flex; align-items: center; padding: 0 20px; font: var(--w-bold) .9375rem/1 var(--font); color: var(--farin-black); cursor: pointer; }
@@ -132,7 +132,7 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .f-seg input:checked + label, .on-light .f-seg input:checked + label { --oval: url("../assets/shapes/oval-long-lime.svg"); }
 .f-seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 14px; }
 
-/* --- Navigatsiya -------------------------------------------------------- */
+/* --- Navigation -------------------------------------------------------- */
 .f-header { display: flex; align-items: center; gap: 24px; padding: 16px 32px; background: var(--farin-white); color: var(--farin-black); }
 .f-nav { display: flex; gap: 4px clamp(14px, 1.9vw, 28px); min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: none; font: var(--w-demi) .9375rem/1.2 var(--font); }
 .f-nav a { padding: 10px 0; text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent; }
@@ -148,7 +148,7 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .f-dots i { width: 16px; height: 12px; background: url("../assets/shapes/oval-short-light.svg") center / 100% 100% no-repeat; }
 .f-dots i.is-on { background-image: url("../assets/shapes/oval-short-lime.svg"); }
 
-/* Patternlar data URI: mask tashqi SVG bilan file:// da ishlamaydi */
+/* Patterns are data URIs: masks with an external SVG do not work on file:// */
 :root { --p-air: url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 300 300' width%3D'300' height%3D'300'%3E%3Cg fill%3D'none' stroke%3D'%23000' stroke-width%3D'1.6'%3E%3Cpath d%3D'M-30 310C-16 90 130 -59.6 310 -130'%2F%3E%3Cpath d%3D'M-11 310C5 109.8 137 -26.4 310 -90.5'%2F%3E%3Cpath d%3D'M8 310C26 129.5 144 6.8 310 -51'%2F%3E%3Cpath d%3D'M27 310C47 149.3 151 39.9 310 -11.5'%2F%3E%3Cpath d%3D'M46 310C68 169 158 73.1 310 28'%2F%3E%3Cpath d%3D'M65 310C89 188.8 165 106.3 310 67.5'%2F%3E%3Cpath d%3D'M84 310C110 208.5 172 139.5 310 107'%2F%3E%3Cpath d%3D'M103 310C131 228.3 179 172.7 310 146.5'%2F%3E%3Cpath d%3D'M122 310C152 248 186 205.8 310 186'%2F%3E%3Cpath d%3D'M141 310C173 267.8 193 239 310 225.5'%2F%3E%3Cpath d%3D'M160 310C194 287.5 200 272.2 310 265'%2F%3E%3Cpath d%3D'M-6 -10C-14 150 60 230 320 262'%2F%3E%3Cpath d%3D'M-1.1 -10C-11.1 148.6 50 238.6 292.9 270.6'%2F%3E%3Cpath d%3D'M3.7 -10C-8.3 147.1 40 247.1 265.7 279.1'%2F%3E%3Cpath d%3D'M8.6 -10C-5.4 145.7 30 255.7 238.6 287.7'%2F%3E%3Cpath d%3D'M13.4 -10C-2.6 144.3 20 264.3 211.4 296.3'%2F%3E%3Cpath d%3D'M18.3 -10C0.3 142.9 10 272.9 184.3 304.9'%2F%3E%3Cpath d%3D'M23.1 -10C3.1 141.4 0 281.4 157.1 313.4'%2F%3E%3Cpath d%3D'M28 -10C6 140 -10 290 130 322'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
 /* --- Pattern ------------------------------------------------------------ */
 .f-pattern { position: relative; isolation: isolate; overflow: hidden; }
@@ -157,22 +157,22 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .f-pattern--light { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' width='300' height='300'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M26 300L460 300'/%3E%3Cpath d='M25.9 298.1L458.8 267.2'/%3E%3Cpath d='M25.7 296.3L455.3 234.5'/%3E%3Cpath d='M25.4 294.5L449.5 202.2'/%3E%3Cpath d='M25 292.7L441.4 170.4'/%3E%3Cpath d='M24.4 290.9L431 139.2'/%3E%3Cpath d='M23.8 289.2L418.4 108.9'/%3E%3Cpath d='M23 287.5L403.7 79.5'/%3E%3Cpath d='M22.1 285.9L387 51.3'/%3E%3Cpath d='M21.1 284.4L368.2 24.3'/%3E%3Cpath d='M20 283L347.6 -1.2'/%3E%3Cpath d='M18.8 281.6L325.3 -25.3'/%3E%3Cpath d='M17.5 280.4L301.2 -47.6'/%3E%3Cpath d='M16.1 279.2L275.7 -68.2'/%3E%3Cpath d='M14.7 278.1L248.7 -87'/%3E%3Cpath d='M13.1 277.2L220.5 -103.7'/%3E%3Cpath d='M11.6 276.3L191.1 -118.4'/%3E%3Cpath d='M9.9 275.6L160.8 -131'/%3E%3Cpath d='M8.3 275.1L129.6 -141.4'/%3E%3Cpath d='M6.6 274.6L97.8 -149.5'/%3E%3Cpath d='M4.8 274.3L65.5 -155.3'/%3E%3Cpath d='M3.1 274.1L32.8 -158.8'/%3E%3Cpath d='M1.3 274L0 -160'/%3E%3C/g%3E%3C/svg%3E"); }
 .f-pattern--warmth { --p: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' width='300' height='300'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M36 -5Q-36 150 36 305'/%3E%3Cpath d='M55 -5Q-5 150 55 305'/%3E%3Cpath d='M74 -5Q26 150 74 305'/%3E%3Cpath d='M93 -5Q57 150 93 305'/%3E%3Cpath d='M112 -5Q88 150 112 305'/%3E%3Cpath d='M131 -5Q119 150 131 305'/%3E%3Cpath d='M150 -5Q150 150 150 305'/%3E%3Cpath d='M169 -5Q181 150 169 305'/%3E%3Cpath d='M188 -5Q212 150 188 305'/%3E%3Cpath d='M207 -5Q243 150 207 305'/%3E%3Cpath d='M226 -5Q274 150 226 305'/%3E%3Cpath d='M245 -5Q305 150 245 305'/%3E%3Cpath d='M264 -5Q336 150 264 305'/%3E%3C/g%3E%3C/svg%3E"); }
 
-/* --- Trapetsiya / fotokonteyner ----------------------------------------- */
-/* --tw = kenglik. Qiyalik doim 25 gradus, balandlik qanday bo'lmasin. */
+/* --- Trapezoid / photo container ----------------------------------------- */
+/* --tw = width. The slope is always 25 degrees, whatever the height. */
 .f-trap { --tw: 200px; --d: calc(var(--tw) * var(--slope)); width: var(--tw); height: calc(var(--tw) * 2.26); background: var(--farin-light); clip-path: polygon(0 var(--d), 100% 0, 100% 100%, 0 calc(100% - var(--d))); }
-/* Foto: chap tomoni kesik, o'ng tomoni maket chetiga chiqadi */
+/* Photo: cut on the left, runs to the layout edge on the right */
 .f-photo { position: relative; min-height: 240px; overflow: hidden; background-color: var(--farin-silver); clip-path: polygon(0 24%, calc((24cqh) / var(--slope)) 0, 100% 0, 100% 100%, calc((24cqh) / var(--slope)) 100%, 0 76%); }
 .f-photo-wrap { container-type: size; min-height: 240px; }
 .f-photo-wrap > .f-photo { height: 100%; }
 .f-photo img { width: 100%; height: 100%; object-fit: cover; }
 
-/* --- Kartalar ----------------------------------------------------------- */
+/* --- Cards ----------------------------------------------------------- */
 .f-card { display: flex; flex-direction: column; gap: 16px; padding: 28px; background-color: var(--bg); color: var(--fg); min-width: 0; }
 .f-card > .f-btn, .f-card > .f-badge { align-self: flex-start; }
 .f-card__foot { margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .f-card--media { padding: 0; } .f-card--media > div:last-child { padding: 24px 28px 28px; display: grid; gap: 12px; justify-items: start; }
 
-/* --- Xabarlar ----------------------------------------------------------- */
+/* --- Messages ----------------------------------------------------------- */
 .f-note { display: grid; align-content: start; gap: 12px; justify-items: start; font: var(--w-bold) 1rem/1.35 var(--font); max-width: 52ch; }
 .f-note p { margin: 0; }
 .f-alert { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 16px 20px; background: var(--farin-light); color: var(--farin-black); }
@@ -193,7 +193,7 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .f-modal::backdrop { background: rgb(20 19 23 / .72); }
 .f-modal__head { display: flex; gap: 16px; justify-content: space-between; align-items: start; margin-bottom: 20px; }
 
-/* --- Jadval, akkordeon -------------------------------------------------- */
+/* --- Table, accordion -------------------------------------------------- */
 .f-table-wrap { overflow-x: auto; }
 .f-table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
 .f-table th { text-align: left; font: var(--w-medium) 1rem/1.2 var(--font); color: var(--fg-muted); }
@@ -206,7 +206,7 @@ button.f-ico { cursor: pointer; } button.f-ico:hover { filter: brightness(.9); }
 .f-acc summary .f-ico svg { transition: transform .18s; } .f-acc[open] summary .f-ico svg { transform: rotate(45deg); }
 .f-acc p { margin: 0 0 22px; max-width: 62ch; }
 
-/* --- Banner: 6 ustun, chap 3 tasi matn, o'ng 3 tasi grafika -------------- */
+/* --- Banner: 6 columns, text in the left 3, graphics in the right 3 -------------- */
 .f-banner { display: grid; grid-template-columns: 1fr 1fr; min-height: 400px; overflow: hidden; background-color: var(--bg); color: var(--fg); }
 .f-banner__text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: clamp(24px, 3vw, 44px); padding-right: 12px; }
 .f-banner__text > :last-child { margin-top: auto; }
