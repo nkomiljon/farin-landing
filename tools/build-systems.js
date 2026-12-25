@@ -94,7 +94,7 @@ const keyFigures = (s) => `<ul class="system__key">
 
 function card(s) {
   const mat = MATERIAL[s.material];
-  if (!mat) throw new Error(`${s.name}: noma'lum material "${s.material}"`);
+  if (!mat) throw new Error(`${s.name}: unknown material "${s.material}"`);
   const kind = kindOf(s.type);
   const url = pageUrl(s);
 
@@ -145,11 +145,11 @@ const sorted = [...systems].sort(
 
 const html = fs.readFileSync(htmlPath, "utf8");
 const a = html.indexOf(START), b = html.indexOf(END);
-if (a < 0 || b < 0 || b < a) throw new Error("index.html da systems:start / systems:end belgilari topilmadi");
+if (a < 0 || b < 0 || b < a) throw new Error("systems:start / systems:end markers not found in index.html");
 
 const out = html.slice(0, a + START.length) + "\n" + sorted.map(card).join("\n\n") + "\n            " + html.slice(b);
 fs.writeFileSync(htmlPath, out);
-console.log(`OK: ${sorted.length} ta tizim karuselga yozildi (${sorted.map((s) => s.name).join(", ")})`);
+console.log(`OK: ${sorted.length} systems written to the carousel (${sorted.map((s) => s.name).join(", ")})`);
 
 /* ================== SYSTEM PAGES: systems/<id>.html ================== */
 // Approximate prices: keep them equal to the ones in the products section of index.html
@@ -170,7 +170,7 @@ const ICONS = {
 // Take shared blocks from index.html and adjust their paths for the systems/ folder
 function shared(src, tag) {
   const m = src.match(new RegExp(`<${tag} class="${tag}"[\\s\\S]*?</${tag}>`));
-  if (!m) throw new Error(`index.html da <${tag}> topilmadi`);
+  if (!m) throw new Error(`<${tag}> not found in index.html`);
   return m[0]
     .replace(/ data-product="[^"]*"/g, "")
     .replace(/href="#contact" class="btn/g, 'href="#price" class="btn') // buttons lead to the form on the same page
@@ -422,4 +422,4 @@ const pagesDir = path.join(root, "systems");
 fs.mkdirSync(pagesDir, { recursive: true });
 const pageHeader = shared(out, "header"), pageFooter = shared(out, "footer");
 for (const s of sorted) fs.writeFileSync(path.join(pagesDir, `${s.id}.html`), page(s, pageHeader, pageFooter));
-console.log(`OK: ${sorted.length} ta sahifa systems/ papkasiga yozildi`);
+console.log(`OK: ${sorted.length} pages written to systems/`);

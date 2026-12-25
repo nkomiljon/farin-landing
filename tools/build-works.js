@@ -27,10 +27,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 for (const w of works) {
   const fail = (m) => { throw new Error(`works.json, "${w.title}": ${m}`); };
-  if (!types[w.type]) fail(`noma'lum type "${w.type}"`);
-  if (w.system && !systems[w.system]) fail(`noma'lum system "${w.system}"`);
-  if (!w.photos || !w.photos.length) fail("photos bo'sh");
-  for (const p of w.photos) if (!fs.existsSync(path.join(root, p.src))) fail(`surat topilmadi: ${p.src}`);
+  if (!types[w.type]) fail(`unknown type "${w.type}"`);
+  if (w.system && !systems[w.system]) fail(`unknown system "${w.system}"`);
+  if (!w.photos || !w.photos.length) fail("photos is empty");
+  for (const p of w.photos) if (!fs.existsSync(path.join(root, p.src))) fail(`photo not found: ${p.src}`);
 }
 
 // The filter shows only types that have at least one work
@@ -66,8 +66,8 @@ ${works.map(card).join("\n")}
 const file = path.join(root, "index.html");
 const src = fs.readFileSync(file, "utf8");
 const re = /<!-- works:start[\s\S]*?<!-- works:end -->/;
-if (!re.test(src)) throw new Error("index.html da works:start / works:end belgilari topilmadi");
+if (!re.test(src)) throw new Error("works:start / works:end markers not found in index.html");
 fs.writeFileSync(file, src.replace(re, () => html));
 
 const samples = works.filter((w) => w.sample).length;
-console.log(`OK: ${works.length} ta ish yozildi${samples ? `, shundan ${samples} tasi namuna ("sample": true)` : ""}`);
+console.log(`OK: ${works.length} works written${samples ? `, ${samples} of them samples ("sample": true)` : ""}`);
