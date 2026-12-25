@@ -9,7 +9,7 @@ const CONFIG = {
   minArea: 1,             // bitta mahsulot uchun minimal hisoblanadigan maydon, m²
 
   // Arizalarni qabul qiluvchi backend manzili (masalan, Telegram botga yuboruvchi server).
-  // Bo'sh qoldirilsa, ariza faqat konsolga chiqariladi.
+  // Bo'sh qoldirilsa — demo rejimi: forma ariza qabul qilmaydi va buni foydalanuvchiga aytadi.
   // DIQQAT: Telegram bot tokenini bu yerga (frontendga) yozmang — u hammaga ko'rinadi.
   leadEndpoint: "",
 };
@@ -372,22 +372,29 @@ leadForm.addEventListener("submit", async (e) => {
     return;
   }
 
+  // Demo rejimi: leadEndpoint bo'sh ekan, ariza qabul qilinmaydi va ma'lumot hech qayerga yuborilmaydi
+  if (!CONFIG.leadEndpoint) {
+    const box = document.getElementById("leadSuccess");
+    box.querySelector(".lead__success-icon")?.remove(); // ✓ belgisi "qabul qilindi" degan ma'noni beradi
+    box.querySelector("h3").textContent = "Это демо-версия сайта";
+    box.querySelector("p").textContent = "Форма пока не принимает заявки. Ваши данные никуда не отправлены.";
+    box.hidden = false;
+    leadForm.reset();
+    return;
+  }
+
   const data = Object.fromEntries(new FormData(leadForm));
   const btn = leadForm.querySelector("button[type=submit]");
   btn.disabled = true;
   btn.textContent = "Отправка...";
 
   try {
-    if (CONFIG.leadEndpoint) {
-      const res = await fetch(CONFIG.leadEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(res.statusText);
-    } else {
-      console.info("Новая заявка (leadEndpoint не настроен):", data);
-    }
+    const res = await fetch(CONFIG.leadEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error(res.statusText);
     document.getElementById("leadSuccess").hidden = false;
     leadForm.reset();
   } catch (err) {
