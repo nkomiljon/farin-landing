@@ -80,6 +80,7 @@
       .kit-type { grid-template-columns: 1fr; }
       .kit-nav { margin-left: 0; }
       .kit-panel { padding: 20px; }
+      .kit-section > .container > h2 { font-size: 1.625rem; }
     }
   </style>
 </head>
@@ -91,7 +92,7 @@
       <p class="kit-top__title">UI Kit <span>· landing v2</span></p>
       <nav class="kit-nav" aria-label="Разделы UI kit">
         <a href="#logo">Логотип</a><a href="#header">Шапка</a><a href="#colors">Цвета</a><a href="#type">Типографика</a><a href="#tokens">Графика</a>
-        <a href="#buttons">Кнопки</a><a href="#switch">Переключатели</a><a href="#tags">Метки</a><a href="#forms">Формы</a>
+        <a href="#buttons">Кнопки</a><a href="#switch">Переключатели</a><a href="#tags">Метки</a><a href="#forms">Формы</a><a href="#select">Select</a>
         <a href="#cards">Карточки</a><a href="#indicators">Индикаторы</a><a href="#icons">Иконки</a>
       </nav>
     </div>
@@ -333,6 +334,37 @@
       </div>
     </section>
 
+    <!-- ===== SELECT ===== -->
+    <section class="kit-section" id="select">
+      <div class="container">
+        <h2>Select</h2>
+        <p class="kit-lead">Обычный <code class="kit-code">&lt;select&gt;</code> внутри <code class="kit-code">.field</code>: подключите <code class="kit-code">select.js</code>, и он сам получит фирменный вид. Работает с мышью, касанием и клавиатурой: стрелки, Home/End, Enter, Esc, поиск по первой букве. Для скринридера поле связано с подписью, а при <code class="kit-code">.has-error</code> — и с текстом ошибки.</p>
+        <div class="kit-panel">
+          <h3>Состояния</h3>
+          <div class="kit-grid kit-grid--wide">
+            <div class="kit-item"><div class="field" style="width:100%"><label for="ks1">Выбрано значение</label><select id="ks1"><option>Окна ПВХ</option><option selected>Алюминиевые окна</option><option>Двери ПВХ</option><option>Алюминиевые двери</option><option>Фасад / витрина</option></select></div><span class="kit-label">обычный</span></div>
+            <div class="kit-item"><div class="field" style="width:100%"><label for="ks2">Подсказка</label><select id="ks2"><option value="" disabled hidden selected>Выберите стеклопакет</option><option>Однокамерный (2 стекла)</option><option>Двухкамерный (3 стекла)</option><option>Двухкамерный, энергосберегающий</option></select></div><span class="kit-label">первый <code>&lt;option value="" disabled hidden&gt;</code></span></div>
+            <div class="kit-item"><div class="field" style="width:100%"><label for="ks3">Группы</label><select id="ks3"><optgroup label="Алюминиевые системы"><option>LE 80</option><option>LX 72</option><option disabled>LR 62 — нет в наличии</option></optgroup><optgroup label="ПВХ-системы"><option>7600</option><option>EVO 60</option></optgroup></select></div><span class="kit-label"><code>&lt;optgroup&gt;</code> и недоступный вариант</span></div>
+            <div class="kit-item"><div class="field has-error" style="width:100%"><label for="ks4">Ошибка</label><select id="ks4"><option value="" disabled hidden selected>Выберите систему</option><option>LE 80</option><option>LX 72</option></select><small class="error">Выберите вариант из списка</small></div><span class="kit-label"><code>.field.has-error</code></span></div>
+            <div class="kit-item"><div class="field" style="width:100%"><label for="ks5">Недоступен</label><select id="ks5" disabled><option>Окна ПВХ</option></select></div><span class="kit-label"><code>disabled</code></span></div>
+          </div>
+        </div>
+        <div class="kit-panel">
+          <h3>Открытый список</h3>
+          <div class="select is-open" style="max-width:420px" aria-hidden="true">
+            <div class="select__btn"><span class="select__value">Двухкамерный (3 стекла)</span></div>
+            <div class="select__list" style="position:static;margin-top:8px">
+              <div class="select__option">Однокамерный (2 стекла)</div>
+              <div class="select__option" aria-selected="true">Двухкамерный (3 стекла)</div>
+              <div class="select__option is-active">Двухкамерный, энергосберегающий</div>
+              <div class="select__option" aria-disabled="true">Триплекс</div>
+            </div>
+          </div>
+          <span class="kit-label"><code>.select__option</code> · выбранный — с овалом Lime · <code>.is-active</code> — наведение или клавиатура · <code>aria-disabled</code></span>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== КАРТОЧКИ ===== -->
     <section class="kit-section" id="cards">
       <div class="container">
@@ -359,6 +391,17 @@
               </div>
             </article>
             <span class="kit-label"><code>.product</code></span>
+          </div>
+          <div class="kit-item">
+            <article class="work" style="width:100%">
+              <div class="work__img"><img src="images/alu-windows.jpg" alt=""></div>
+              <div class="work__body">
+                <div class="work__meta"><span class="tag">Частные дома</span><span class="tag tag--muted">Образец</span></div>
+                <h3><button type="button" class="work__open">Загородный дом</button></h3>
+                <p>Алюминиевые окна в тёмном профиле.</p>
+              </div>
+            </article>
+            <span class="kit-label"><code>.work</code> — работа в портфолио, вся карточка открывает окно</span>
           </div>
           <div class="kit-item">
             <article class="system" style="width:100%">
@@ -472,6 +515,7 @@
     </div>
   </main>
 
+  <script src="select.js"></script>
   <script>
     // Показываем фактические значения CSS-переменных (HEX и размеры читаются из styles.css)
     const rootStyle = getComputedStyle(document.documentElement);

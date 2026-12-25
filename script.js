@@ -102,6 +102,88 @@ tabs.forEach((tab) =>
   })
 );
 
+/* ================== ISHLAR (portfolio, faqat bosh sahifada) ================== */
+(function () {
+  const grid = document.getElementById("worksGrid");
+  if (!grid) return;
+  const works = JSON.parse(document.getElementById("worksData").textContent);
+  const cards = [...grid.children];
+  const filters = document.querySelectorAll("[data-work-filter]");
+  const $ = (id) => document.getElementById(id);
+
+  function filter(type) {
+    filters.forEach((b) => {
+      const on = b.dataset.workFilter === type;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    cards.forEach((c) => c.classList.toggle("is-hidden", type !== "all" && c.dataset.type !== type));
+    grid.classList.toggle("is-all", type === "all");
+    grid.scrollLeft = 0;
+  }
+  filters.forEach((b) => b.addEventListener("click", () => filter(b.dataset.workFilter)));
+  filter("all");
+
+  const dialog = $("workDialog");
+  let work = null, photo = 0;
+
+  function show(i) {
+    photo = (i + work.photos.length) % work.photos.length;
+    $("workPhoto").src = work.photos[photo].src;
+    $("workPhoto").alt = work.photos[photo].alt;
+    $("workCount").textContent = `${photo + 1} / ${work.photos.length}`;
+  }
+
+  function fact(name, value) {
+    const row = document.createElement("div");
+    const dt = document.createElement("dt");
+    const dd = document.createElement("dd");
+    dt.textContent = name;
+    dd.append(value);
+    row.append(dt, dd);
+    return row;
+  }
+
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-work]");
+    if (!btn) return;
+    work = works[btn.dataset.work];
+    $("workType").textContent = work.type;
+    $("workSample").hidden = !work.sample;
+    $("workTitle").textContent = work.title;
+    $("workText").textContent = work.text;
+    const rows = work.facts.map(([n, v]) => fact(n, String(v)));
+    if (work.system) {
+      const a = document.createElement("a");
+      a.className = "link";
+      a.href = work.system.url;
+      a.textContent = work.system.name;
+      rows.push(fact("Система", a));
+    }
+    $("workFacts").replaceChildren(...rows);
+    $("workNav").hidden = work.photos.length < 2;
+    show(0);
+    dialog.showModal();
+    document.body.classList.add("dialog-open");
+  });
+
+  dialog.addEventListener("close", () => document.body.classList.remove("dialog-open"));
+  dialog.addEventListener("click", (e) => {
+    const step = e.target.closest("[data-step]");
+    if (step) show(photo + +step.dataset.step);
+    else if (e.target === dialog || e.target.closest("[data-close]")) dialog.close(); // fon yoki "Закрыть"
+  });
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(photo - 1);
+    if (e.key === "ArrowRight") show(photo + 1);
+  });
+  $("workCta").addEventListener("click", () => {
+    if (work.product) $("interest").value = work.product;
+    $("comment").value = `Похожий проект: ${work.title}`;
+    dialog.close();
+  });
+})();
+
 /* ================== KARUSEL (profil tizimlari) ================== */
 document.querySelectorAll("[data-carousel]").forEach((root) => {
   const track = root.querySelector(".carousel__track");
@@ -199,9 +281,10 @@ document.querySelectorAll("[data-product]").forEach((link) =>
   link.addEventListener("click", () => { interest.value = link.dataset.product; })
 );
 
-/* ================== KALKULYATOR ================== */
+/* ================== KALKULYATOR (faqat bosh sahifada) ================== */
 const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n / 10) * 10).replace(/,/g, " ");
 const calcForm = document.getElementById("calcForm");
+if (calcForm) {
 const totalEl = document.getElementById("calcTotal");
 const areaEl = document.getElementById("calcArea");
 
@@ -247,9 +330,27 @@ document.getElementById("calcCta").addEventListener("click", () => {
     `Калькулятор: ${w}×${h} см, ${qty} шт., ${totalEl.textContent}`;
 });
 
+}
+
 /* ================== ARIZA FORMASI ================== */
 const leadForm = document.getElementById("leadForm");
 const phone = document.getElementById("phone");
+const phoneError = document.getElementById("phoneError");
+
+// Xatoni ko'rsatish/yashirish: ko'rinishi (.has-error) va ekran o'quvchi uchun holati birga o'zgaradi
+function setPhoneError(on) {
+  // Fokus allaqachon maydonda bo'lsa (Enter bosilganda), bog'langan matn qayta o'qilmaydi — role="alert" uni aytadi
+  if (on && document.activeElement === phone) phoneError.setAttribute("role", "alert");
+  else phoneError.removeAttribute("role");
+  phone.closest(".field").classList.toggle("has-error", on);
+  if (on) {
+    phone.setAttribute("aria-invalid", "true");
+    phone.setAttribute("aria-describedby", phoneError.id);
+  } else {
+    phone.removeAttribute("aria-invalid");
+    phone.removeAttribute("aria-describedby");
+  }
+}
 
 // Telefon maskasi (Tojikiston): +992 90 123 45 67
 phone.addEventListener("input", () => {
@@ -258,7 +359,7 @@ phone.addEventListener("input", () => {
   d = d.slice(0, 12);
   const p = [d.slice(0, 3), d.slice(3, 5), d.slice(5, 8), d.slice(8, 10), d.slice(10, 12)].filter(Boolean);
   phone.value = "+" + p.join(" ");
-  phone.closest(".field").classList.remove("has-error");
+  setPhoneError(false);
 });
 phone.addEventListener("focus", () => { if (!phone.value) phone.value = "+992 "; });
 
@@ -266,7 +367,7 @@ leadForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const digits = phone.value.replace(/\D/g, "");
   if (digits.length !== 12) {
-    phone.closest(".field").classList.add("has-error");
+    setPhoneError(true);
     phone.focus();
     return;
   }
@@ -313,7 +414,7 @@ function countUp(el) {
 }
 
 const revealTargets = document.querySelectorAll(
-  ".adv, .product, .carousel, .fact, .news-card, .compare__col, .step, .review, .faq details, .calc__form, .lead, .section__head"
+  ".adv, .product, .work, .carousel, .fact, .news-card, .compare__col, .step, .review, .faq details, .calc__form, .lead, .section__head, .specs > *, .table-wrap"
 );
 revealTargets.forEach((el) => el.classList.add("reveal"));
 
